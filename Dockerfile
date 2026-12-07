@@ -9,6 +9,7 @@ COPY src ./src
 
 FROM sources AS checks
 COPY test ./test
+COPY db ./db
 
 FROM sources AS build
 RUN npm run build

@@ -18,3 +18,11 @@ export async function listServices(database: Queryable) {
 
   return result.rows;
 }
+
+export async function findServiceDuration(database: Queryable, serviceId: string) {
+  const result = await database.query<{ durationMinutes: number }>(
+    'SELECT duration_minutes AS "durationMinutes" FROM services WHERE id = $1',
+    [serviceId],
+  );
+  return result.rows[0]?.durationMinutes;
+}

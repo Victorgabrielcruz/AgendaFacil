@@ -13,7 +13,8 @@
     "start": "node dist/server.js",
     "db:migrate": "node dist/db/cli.js migrate",
     "db:seed": "node dist/db/cli.js seed",
-    "test:unit": "npm run build && jest --runInBand test/unit"
+    "test:unit": "npm run build && jest --runInBand test/unit",
+    "test:integration": "npm run build && jest --runInBand test/integration"
   },
   "dependencies": {
     "express": "5.3.0",

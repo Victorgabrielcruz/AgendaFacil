@@ -8,6 +8,7 @@ export const slotMinutes = 15;
 type ValidationCode =
   | "INVALID_CUSTOMER_NAME"
   | "INVALID_CUSTOMER_PHONE"
+  | "INVALID_SERVICE_ID"
   | "INVALID_STARTS_AT"
   | "APPOINTMENT_IN_PAST"
   | "INVALID_SLOT_GRID"
@@ -15,7 +16,7 @@ type ValidationCode =
 
 export class AppointmentValidationError extends Error {
   constructor(
-    public readonly field: "customerName" | "customerPhone" | "startsAt",
+    public readonly field: "customerName" | "customerPhone" | "serviceId" | "startsAt",
     public readonly code: ValidationCode,
     message: string,
   ) {
@@ -76,6 +77,14 @@ export function validateCustomer(customerName: unknown, customerPhone: unknown) 
   return { customerName: name, customerPhone };
 }
 
+export function assertFutureStart(startsAt: Date, clock: Clock) {
+  if (startsAt.getTime() <= clock().getTime()) {
+    throw new AppointmentValidationError(
+      "startsAt", "APPOINTMENT_IN_PAST", "O início deve ser posterior ao horário atual.",
+    );
+  }
+}
+
 export function validateAppointmentTime(
   value: unknown,
   durationMinutes: number,
@@ -94,11 +103,7 @@ export function validateAppointmentTime(
     throw new RangeError("A duração do serviço deve ser um inteiro positivo em minutos.");
   }
 
-  if (startsAt.getTime() <= clock().getTime()) {
-    throw new AppointmentValidationError(
-      "startsAt", "APPOINTMENT_IN_PAST", "O início deve ser posterior ao horário atual.",
-    );
-  }
+  assertFutureStart(startsAt, clock);
 
   const start = localTime(startsAt);
   if (start.minute % slotMinutes !== 0 || start.second !== 0 || /[1-9]/.test(match[2] ?? "")) {

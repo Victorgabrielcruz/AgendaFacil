@@ -53,6 +53,11 @@ services:
       context: .
       target: checks
     command: ["npm", "run", "test:unit"]
+    depends_on:
+      test-db:
+        condition: service_healthy
+    environment:
+      TEST_DATABASE_URL: postgresql://agenda_test:agenda_test@test-db:5432/agenda_test
     networks:
       - testing
 
