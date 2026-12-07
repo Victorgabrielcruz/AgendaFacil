@@ -3,9 +3,14 @@ import type { Queryable } from "../../db/queryable";
 import type { RunInTransaction } from "../../db/transaction";
 import { findServiceDuration } from "../services/repository";
 import type { Clock } from "./clock";
-import { hasActiveOverlap, insertAppointment } from "./repository";
+import { hasActiveOverlap, insertAppointment, listAvailableSlots } from "./repository";
 import {
-  AppointmentValidationError, assertFutureStart, validateAppointmentTime, validateCustomer,
+  agendaTimeZone,
+  AppointmentValidationError,
+  assertFutureStart,
+  isServiceId,
+  validateAppointmentTime,
+  validateCustomer,
 } from "./rules";
 
 const activeOverlapConstraint = "appointments_no_active_overlap";
@@ -48,7 +53,7 @@ export async function createAppointment(
 ) {
   const customer = validateCustomer(input.customerName, input.customerPhone);
   const { serviceId } = input;
-  if (typeof serviceId !== "string" || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(serviceId)) {
+  if (!isServiceId(serviceId)) {
     throw new AppointmentValidationError("serviceId", "INVALID_SERVICE_ID", "Informe um identificador de serviço válido.");
   }
 
@@ -81,4 +86,17 @@ export async function createAppointment(
     }
     throw error;
   }
+}
+
+export async function getAppointmentAvailability(
+  database: Queryable,
+  date: string,
+  serviceId: string,
+  clock: Clock,
+) {
+  const duration = await findServiceDuration(database, serviceId);
+  if (duration === undefined) return null;
+
+  const slots = await listAvailableSlots(database, date, duration, clock());
+  return { date, serviceId, timeZone: agendaTimeZone, slots };
 }

@@ -1,8 +1,14 @@
 import { json, Router, type ErrorRequestHandler, type RequestHandler } from "express";
+import type { Queryable } from "../../db/queryable";
 import type { RunInTransaction } from "../../db/transaction";
 import { sendError } from "../../http/errors";
 import type { Clock } from "./clock";
-import { createPostAppointmentHandler } from "./controller";
+import {
+  createGetAppointmentHandler,
+  createGetAvailabilityHandler,
+  createListAppointmentsHandler,
+  createPostAppointmentHandler,
+} from "./controller";
 
 const requireJson: RequestHandler = (request, response, next) => {
   const mimeType = request.get("content-type")?.split(";")[0].trim().toLowerCase();
@@ -30,8 +36,11 @@ const handleJsonError: ErrorRequestHandler = (error: unknown, _request, response
   }
 };
 
-export function createAppointmentsRouter(runInTransaction: RunInTransaction, clock: Clock) {
+export function createAppointmentsRouter(database: Queryable, runInTransaction: RunInTransaction, clock: Clock) {
   const router = Router();
+  router.get("/", createListAppointmentsHandler(database));
+  router.get("/availability", createGetAvailabilityHandler(database, clock));
+  router.get("/:id", createGetAppointmentHandler(database));
   router.post("/", requireJson, json({ strict: false }), createPostAppointmentHandler(runInTransaction, clock));
   router.use(handleJsonError);
   return router;

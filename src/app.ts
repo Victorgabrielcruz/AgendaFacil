@@ -40,7 +40,7 @@ export function createApp(database: Pick<Pool, "query" | "connect">, options: Ap
   });
 
   app.use("/services", createServicesRouter(database));
-  app.use("/appointments", createAppointmentsRouter(runInTransaction, clock));
+  app.use("/appointments", createAppointmentsRouter(database, runInTransaction, clock));
   app.use(handleUnexpectedError);
 
   return app;

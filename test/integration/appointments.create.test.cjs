@@ -1,10 +1,8 @@
-const { once } = require("node:events");
 const { afterAll, beforeAll, beforeEach, expect, test } = require("@jest/globals");
-const { createApp } = require("../../dist/app.js");
 const { withTransaction } = require("../../dist/db/transaction.js");
 const { prepareTestDatabase } = require("../support/database.cjs");
+const { fixedClock, withTestApi } = require("../support/http.cjs");
 
-const fixedClock = () => new Date("2026-12-07T08:00:00-03:00");
 const booking = {
   serviceId: "barba",
   customerName: "Cliente A",
@@ -32,14 +30,8 @@ afterAll(async () => {
   await pool?.end();
 });
 
-async function withApi(scenario, options = {}) {
-  const server = createApp(pool, { clock: fixedClock, ...options }).listen(0, "127.0.0.1");
-  await once(server, "listening");
-  try {
-    return await scenario(`http://127.0.0.1:${server.address().port}`);
-  } finally {
-    await new Promise((resolve) => server.close(resolve));
-  }
+function withApi(scenario, options) {
+  return withTestApi(pool, scenario, options);
 }
 
 async function postRaw(baseUrl, body, contentType = "application/json") {
