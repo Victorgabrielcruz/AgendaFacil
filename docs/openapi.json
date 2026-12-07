@@ -1,0 +1,848 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AgendaFácil API",
+    "version": "0.0.0",
+    "description": "API de agendamento de uma barbearia. Use os exemplos como referência e escolha um horário futuro com a consulta de disponibilidade para testar a criação."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Servidor que hospeda o Swagger UI"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Serviços"
+    },
+    {
+      "name": "Agendamentos"
+    }
+  ],
+  "paths": {
+    "/services": {
+      "get": {
+        "tags": [
+          "Serviços"
+        ],
+        "operationId": "listServices",
+        "summary": "Listar serviços",
+        "description": "RF01. Catálogo ordenado pelo identificador do serviço. Valores em centavos de real brasileiro.",
+        "responses": {
+          "200": {
+            "description": "Catálogo atual.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceCatalog"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "barba",
+                      "name": "Barba",
+                      "description": "Aparar e modelar a barba",
+                      "priceCents": 5000,
+                      "currency": "BRL",
+                      "durationMinutes": 45
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/appointments": {
+      "post": {
+        "tags": [
+          "Agendamentos"
+        ],
+        "operationId": "createAppointment",
+        "summary": "Confirmar uma reserva",
+        "description": "RF02 e RF05. Use uma data futura e um horário disponível de segunda a sábado, entre 09h e 18h em America/Sao_Paulo. O início deve estar na grade de 15 minutos e o fim dentro do expediente. A criação verifica a sobreposição com reservas confirmadas.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAppointment"
+              },
+              "example": {
+                "serviceId": "barba",
+                "customerName": "Cliente Fictício",
+                "customerPhone": "+5500000000001",
+                "startsAt": "2030-01-07T10:00:00-03:00"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Reserva confirmada após a persistência.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Appointment"
+                },
+                "example": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "serviceId": "barba",
+                  "customerName": "Cliente Fictício",
+                  "customerPhone": "+5500000000001",
+                  "startsAt": "2030-01-07T13:00:00.000Z",
+                  "endsAt": "2030-01-07T13:45:00.000Z",
+                  "status": "CONFIRMED",
+                  "createdAt": "2030-01-06T13:00:00.000Z",
+                  "cancelledAt": null
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "Caminho relativo para consultar a reserva criada.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "/appointments/00000000-0000-4000-8000-000000000001"
+              }
+            }
+          },
+          "400": {
+            "description": "**INVALID_JSON** — Corpo JSON malformado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_JSON",
+                    "message": "O corpo JSON é inválido."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/ServiceNotFound"
+          },
+          "409": {
+            "description": "**SLOT_CONFLICT** — Há uma reserva confirmada que se sobrepõe ao intervalo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SLOT_CONFLICT",
+                    "message": "O horário solicitado não está disponível."
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "**PAYLOAD_TOO_LARGE** — Corpo acima de 100 kB.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": "O corpo da requisição excede o tamanho permitido."
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "**UNSUPPORTED_MEDIA_TYPE** — Use application/json e uma codificação suportada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNSUPPORTED_MEDIA_TYPE",
+                    "message": "Use Content-Type application/json."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "**INVALID_SLOT_GRID** — Campos ou horário inválidos. Códigos possíveis incluem INVALID_REQUEST, INVALID_CUSTOMER_NAME, INVALID_CUSTOMER_PHONE, INVALID_SERVICE_ID, INVALID_STARTS_AT, APPOINTMENT_IN_PAST, INVALID_SLOT_GRID e OUTSIDE_BUSINESS_HOURS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_SLOT_GRID",
+                    "message": "O início deve estar na grade de 15 minutos.",
+                    "details": {
+                      "field": "startsAt"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "description": "**CONFLICT_CHECK_TIMEOUT** — A checagem transacional de sobreposição excedeu seu limite.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT_CHECK_TIMEOUT",
+                    "message": "A verificação do horário excedeu o limite. Tente novamente."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Agendamentos"
+        ],
+        "operationId": "listAppointments",
+        "summary": "Listar reservas",
+        "description": "RF03. Ordena por startsAt e id. Inclui reservas confirmadas e canceladas. Sem resultados, retorna items vazio com a paginação.",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "description": "Data local em America/Sao_Paulo.",
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2030-01-07"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Tamanho da página.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Quantidade de itens a pular.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Página de reservas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppointmentPage"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000000001",
+                      "serviceId": "barba",
+                      "customerName": "Cliente Fictício",
+                      "customerPhone": "+5500000000001",
+                      "startsAt": "2030-01-07T13:00:00.000Z",
+                      "endsAt": "2030-01-07T13:45:00.000Z",
+                      "status": "CONFIRMED",
+                      "createdAt": "2030-01-06T13:00:00.000Z",
+                      "cancelledAt": null
+                    }
+                  ],
+                  "limit": 50,
+                  "offset": 0
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "**INVALID_LIMIT** — Data ou paginação inválida. Possíveis códigos INVALID_DATE, INVALID_LIMIT e INVALID_OFFSET.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_LIMIT",
+                    "message": "O limite deve ser um inteiro de 1 a 100.",
+                    "details": {
+                      "field": "limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/appointments/availability": {
+      "get": {
+        "tags": [
+          "Agendamentos"
+        ],
+        "operationId": "getAvailability",
+        "summary": "Consultar horários disponíveis",
+        "description": "RF05. Retorna inícios em passos de 15 minutos nos quais o serviço cabe até 18h, em America/Sao_Paulo. Exclui horários decorridos e conflitos com reservas confirmadas. Dias sem horários retornam slots vazio. A disponibilidade reflete o momento da consulta.",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "description": "Data local em America/Sao_Paulo.",
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2030-01-07"
+            }
+          },
+          {
+            "name": "serviceId",
+            "in": "query",
+            "required": true,
+            "description": "Identificador do catálogo.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+              "example": "barba"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Horários disponíveis em ordem de início.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Availability"
+                },
+                "example": {
+                  "date": "2030-01-07",
+                  "serviceId": "barba",
+                  "timeZone": "America/Sao_Paulo",
+                  "slots": [
+                    {
+                      "startsAt": "2030-01-07T13:00:00.000Z",
+                      "endsAt": "2030-01-07T13:45:00.000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "**INVALID_DATE** — Data ou identificador de serviço inválido ou ausente. Possíveis códigos INVALID_DATE e INVALID_SERVICE_ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_DATE",
+                    "message": "Informe uma data válida no formato AAAA-MM-DD.",
+                    "details": {
+                      "field": "date"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/ServiceNotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/appointments/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppointmentId"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Agendamentos"
+        ],
+        "operationId": "getAppointment",
+        "summary": "Consultar uma reserva",
+        "description": "RF03. O registro permanece disponível após o cancelamento.",
+        "responses": {
+          "200": {
+            "description": "Reserva encontrada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Appointment"
+                },
+                "example": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "serviceId": "barba",
+                  "customerName": "Cliente Fictício",
+                  "customerPhone": "+5500000000001",
+                  "startsAt": "2030-01-07T13:00:00.000Z",
+                  "endsAt": "2030-01-07T13:45:00.000Z",
+                  "status": "CONFIRMED",
+                  "createdAt": "2030-01-06T13:00:00.000Z",
+                  "cancelledAt": null
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidAppointmentId"
+          },
+          "404": {
+            "$ref": "#/components/responses/AppointmentNotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/appointments/{id}/cancel": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AppointmentId"
+        }
+      ],
+      "patch": {
+        "tags": [
+          "Agendamentos"
+        ],
+        "operationId": "cancelAppointment",
+        "summary": "Cancelar uma reserva",
+        "description": "RF04 e RF05. Cancele uma reserva confirmada antes de seu início. A resposta preserva o registro, informa cancelledAt e o horário fica disponível. Envie a chamada sem corpo.",
+        "responses": {
+          "200": {
+            "description": "Reserva cancelada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Appointment"
+                },
+                "example": {
+                  "id": "00000000-0000-4000-8000-000000000001",
+                  "serviceId": "barba",
+                  "customerName": "Cliente Fictício",
+                  "customerPhone": "+5500000000001",
+                  "startsAt": "2030-01-07T13:00:00.000Z",
+                  "endsAt": "2030-01-07T13:45:00.000Z",
+                  "status": "CANCELLED",
+                  "createdAt": "2030-01-06T13:00:00.000Z",
+                  "cancelledAt": "2030-01-06T13:30:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidAppointmentId"
+          },
+          "404": {
+            "$ref": "#/components/responses/AppointmentNotFound"
+          },
+          "409": {
+            "description": "**APPOINTMENT_ALREADY_CANCELLED** — Reserva cancelada anteriormente ou início já alcançado. Possíveis códigos APPOINTMENT_ALREADY_CANCELLED e APPOINTMENT_ALREADY_STARTED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "APPOINTMENT_ALREADY_CANCELLED",
+                    "message": "O agendamento já está cancelado."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "AppointmentId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "UUID da reserva.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "responses": {
+      "InternalError": {
+        "description": "**INTERNAL_ERROR** — Falha inesperada no processamento.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "INTERNAL_ERROR",
+                "message": "Erro interno ao processar a requisição."
+              }
+            }
+          }
+        }
+      },
+      "InvalidAppointmentId": {
+        "description": "**INVALID_APPOINTMENT_ID** — UUID com formato inválido.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "INVALID_APPOINTMENT_ID",
+                "message": "Informe um UUID válido.",
+                "details": {
+                  "field": "id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AppointmentNotFound": {
+        "description": "**APPOINTMENT_NOT_FOUND** — UUID válido sem reserva correspondente.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "APPOINTMENT_NOT_FOUND",
+                "message": "Agendamento não encontrado."
+              }
+            }
+          }
+        }
+      },
+      "ServiceNotFound": {
+        "description": "**SERVICE_NOT_FOUND** — Identificador válido sem serviço correspondente.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "SERVICE_NOT_FOUND",
+                "message": "Serviço não encontrado."
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Service": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "priceCents",
+          "currency",
+          "durationMinutes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "example": "barba"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "priceCents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "BRL"
+            ]
+          },
+          "durationMinutes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "ServiceCatalog": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          }
+        }
+      },
+      "NewAppointment": {
+        "type": "object",
+        "required": [
+          "serviceId",
+          "customerName",
+          "customerPhone",
+          "startsAt"
+        ],
+        "properties": {
+          "serviceId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "example": "barba"
+          },
+          "customerName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Após remover espaços nas extremidades."
+          },
+          "customerPhone": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{7,14}$"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data e hora futura com segundos e offset explícito ou Z."
+          }
+        }
+      },
+      "Appointment": {
+        "type": "object",
+        "required": [
+          "id",
+          "serviceId",
+          "customerName",
+          "customerPhone",
+          "startsAt",
+          "endsAt",
+          "status",
+          "createdAt",
+          "cancelledAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "serviceId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "example": "barba"
+          },
+          "customerName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Após remover espaços nas extremidades."
+          },
+          "customerPhone": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{7,14}$"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "CANCELLED"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "cancelledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "AppointmentPage": {
+        "type": "object",
+        "required": [
+          "items",
+          "limit",
+          "offset"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Appointment"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0
+          }
+        }
+      },
+      "Slot": {
+        "type": "object",
+        "required": [
+          "startsAt",
+          "endsAt"
+        ],
+        "properties": {
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Availability": {
+        "type": "object",
+        "required": [
+          "date",
+          "serviceId",
+          "timeZone",
+          "slots"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "example": "2030-01-07"
+          },
+          "serviceId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "example": "barba"
+          },
+          "timeZone": {
+            "type": "string",
+            "enum": [
+              "America/Sao_Paulo"
+            ]
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "required": [
+                  "field"
+                ],
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

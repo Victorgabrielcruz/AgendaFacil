@@ -10,6 +10,9 @@ COPY src ./src
 FROM sources AS checks
 COPY test ./test
 COPY db ./db
+COPY docs/openapi.json ./docs/openapi.json
+COPY docs/swagger ./docs/swagger
+COPY scripts ./scripts
 
 FROM sources AS build
 RUN npm run build
@@ -19,6 +22,9 @@ ENV NODE_ENV=production
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
 COPY db ./db
+COPY docs/openapi.json ./docs/openapi.json
+COPY docs/swagger ./docs/swagger
+COPY scripts/smoke.mjs ./scripts/smoke.mjs
 USER node
 EXPOSE 3000
 CMD ["sh", "-c", "npm run db:migrate && npm run db:seed && exec node dist/server.js"]

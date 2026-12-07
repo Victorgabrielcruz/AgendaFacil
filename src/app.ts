@@ -1,6 +1,7 @@
 import express, { type ErrorRequestHandler } from "express";
 import type { Pool } from "pg";
 import { withTransaction, type RunInTransaction } from "./db/transaction";
+import { documentationRouter } from "./http/docs";
 import { sendError } from "./http/errors";
 import { systemClock, type Clock } from "./modules/appointments/clock";
 import { createAppointmentsRouter } from "./modules/appointments/routes";
@@ -41,6 +42,7 @@ export function createApp(database: Pick<Pool, "query" | "connect">, options: Ap
 
   app.use("/services", createServicesRouter(database));
   app.use("/appointments", createAppointmentsRouter(database, runInTransaction, clock));
+  app.use(documentationRouter);
   app.use(handleUnexpectedError);
 
   return app;

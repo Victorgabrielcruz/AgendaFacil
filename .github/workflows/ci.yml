@@ -1,0 +1,44 @@
+name: CI da API
+
+on:
+  push:
+    branches: [main, feat/api-base]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, Jest, OpenAPI e smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: agendafacil-ci
+      API_PORT: "0"
+    steps:
+      - name: Obter código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validar configuração do Compose
+        run: docker compose --profile test config --quiet
+      - name: Compilar e rodar Jest e OpenAPI
+        run: |
+          docker compose --profile test run --rm --build checks sh -ec '
+            npm run build
+            npm run test:unit
+            npm run test:integration
+            npm run verify:openapi
+          '
+      - name: Iniciar a API e rodar o smoke HTTP
+        run: |
+          docker compose up -d --build --wait --wait-timeout 60 api
+          docker compose exec -T api npm run verify:smoke
+      - name: Diagnóstico da API em caso de falha
+        if: failure()
+        run: docker compose --profile test logs --tail 100
+      - name: Remover ambiente temporário
+        if: always()
+        run: docker compose --profile test down --volumes

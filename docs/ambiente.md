@@ -27,5 +27,5 @@ Imagens verificadas em Linux `x86_64`:
 ## Coordenação
 
 - A branch padrão é `main`. O GitHub oferece merge por commit para preservar o histórico das tasks nos PRs. A aba Projects está habilitada e ainda não há quadro vinculado ao repositório.
-- O acompanhamento da validação está na [issue V01](https://github.com/Victorgabrielcruz/AgendaFacil/issues/1), vinculada à [milestone Base + BDD + Falhas](https://github.com/Victorgabrielcruz/AgendaFacil/milestone/1).
+- O acompanhamento da validação está na [issue V01](https://github.com/Victorgabrielcruz/AgendaFacil/issues/1).
 - A V01 técnica foi verificada na máquina local. A confirmação de acessos da equipe, revisores e disponibilidade da máquina de carga e da segunda máquina permanece na issue.
