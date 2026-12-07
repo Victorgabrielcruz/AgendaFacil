@@ -46,6 +46,16 @@ services:
       - testing
     healthcheck: *postgres-health
 
+  checks:
+    profiles:
+      - test
+    build:
+      context: .
+      target: checks
+    command: ["npm", "run", "test:unit"]
+    networks:
+      - testing
+
 networks:
   development:
   testing:

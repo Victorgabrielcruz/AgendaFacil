@@ -2,10 +2,15 @@ FROM node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733cee
 WORKDIR /app
 COPY package.json package-lock.json ./
 
-FROM node-base AS build
+FROM node-base AS sources
 RUN npm ci
 COPY tsconfig.json ./
 COPY src ./src
+
+FROM sources AS checks
+COPY test ./test
+
+FROM sources AS build
 RUN npm run build
 
 FROM node-base AS runtime
