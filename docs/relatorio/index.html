@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgendaFácil — Relatório técnico de BDD</title>
+  <style>
+    :root {
+      color: #1c2930;
+      background: #fff;
+      font-family: system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    body { margin: 0; }
+    main { max-width: 52rem; margin-inline: auto; padding: 2rem 1.25rem 3rem; }
+    header { border-bottom: 1px solid #b7c5cc; padding-bottom: 1.25rem; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin: .3rem 0 .85rem; }
+    h2 { margin-top: 1.75rem; }
+    p, ol { margin-block: .75rem; }
+    a { color: #064e66; }
+    code { overflow-wrap: anywhere; }
+    table { border-collapse: collapse; width: 100%; margin-top: .75rem; }
+    caption { text-align: left; font-weight: 600; margin-bottom: .35rem; }
+    th, td { border-bottom: 1px solid #b7c5cc; padding: .5rem; text-align: left; }
+    th { background: #edf3f6; }
+    @media print {
+      main { max-width: none; padding: 0; }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>AgendaFácil · Trabalho Final de Teste de Software</p>
+    <h1>Desafio 1 — BDD</h1>
+    <p>Os cenários automatizados descrevem como consultar o catálogo, reservar, consultar e cancelar atendimentos e verificar a disponibilidade. A matriz identifica os requisitos e as regras exercitados. <a href="../matriz.md#cobertura-bdd">Matriz de rastreabilidade</a></p>
+  </header>
+
+  <section>
+    <h2>Método</h2>
+    <p>As features usam Gherkin em português, com Dado, Quando e Então. O Cucumber.js envia HTTP à aplicação em uma porta efêmera e consulta o PostgreSQL <code>agenda_test</code> para conferir o estado persistido. A preparação aplica as migrações e carrega os serviços. A tabela de reservas é limpa antes de cada cenário. O relógio da API fica em 07/12/2026 às 10h no fuso de São Paulo e os dados de clientes são fictícios.</p>
+    <p>O build de verificações executa <code>npm run test:bdd</code> dentro do Docker Compose. A suíte foi rodada duas vezes sobre a base <code>af77bd99d8e620fd4217ef5f64249cb9c214cecf</code>, uma em ordem definida e outra em ordem aleatória com semente 42. <a href="../../evidence/bdd/README.md">Comandos e evidências por cenário</a></p>
+  </section>
+
+  <section>
+    <h2>Resultados</h2>
+    <table>
+      <caption>Execuções completas em 07/12/2026</caption>
+      <thead><tr><th scope="col">Execução</th><th scope="col">Cenários aprovados</th><th scope="col">Passos aprovados</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="../../evidence/bdd/execucao-1.ndjson">Ordem definida</a></th><td>25 de 25</td><td>93 de 93</td></tr>
+        <tr><th scope="row"><a href="../../evidence/bdd/execucao-2.ndjson">Ordem aleatória</a></th><td>25 de 25</td><td>93 de 93</td></tr>
+      </tbody>
+    </table>
+    <ol>
+      <li>Uma reserva válida recebeu <code>201</code> e <code>Location</code>. O detalhe, a listagem e a linha no banco corresponderam à mesma reserva.</li>
+      <li>Uma barba de 10h a 10h45 bloqueou uma tentativa às 10h30 e permitiu um corte às 10h45. O cancelamento preservou o histórico, restaurou a disponibilidade e permitiu reagendar o intervalo.</li>
+      <li>Às 17h30 a consulta ofereceu corte de 30 minutos e a criação terminou às 18h. A barba de 45 minutos ficou fora da grade e a criação foi rejeitada pela regra de expediente.</li>
+      <li>Na corrida entre pedidos de horários parcialmente sobrepostos, houve um <code>201</code>, um <code>409 SLOT_CONFLICT</code> e uma reserva ativa. A verificação aceitou qualquer um dos dois pedidos como vencedor.</li>
+    </ol>
+    <p>A igualdade dos resultados em ordens diferentes confirma a independência dos cenários exercitados. A comparação das respostas HTTP com leituras do banco permitiu verificar confirmação, rejeição e liberação do intervalo. <a href="../../evidence/bdd/README.md#cenários-e-resultados">Saídas e observações das duas execuções</a></p>
+  </section>
+
+  <footer>
+    <p><a href="../relatorio.md">Seção da API e persistência</a> · <a href="../roteiro.md">Roteiro de demonstração</a></p>
+  </footer>
+</main>
+</body>
+</html>

@@ -8,6 +8,7 @@ COPY tsconfig.json ./
 COPY src ./src
 
 FROM sources AS checks
+COPY cucumber.cjs ./
 COPY test ./test
 COPY db ./db
 COPY docs/openapi.json ./docs/openapi.json
