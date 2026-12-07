@@ -3,7 +3,13 @@ import type { Queryable } from "../../db/queryable";
 import type { RunInTransaction } from "../../db/transaction";
 import { findServiceDuration } from "../services/repository";
 import type { Clock } from "./clock";
-import { hasActiveOverlap, insertAppointment, listAvailableSlots } from "./repository";
+import {
+  hasActiveOverlap,
+  insertAppointment,
+  listAvailableSlots,
+  lockAppointmentForCancellation,
+  markAppointmentCancelled,
+} from "./repository";
 import {
   agendaTimeZone,
   AppointmentValidationError,
@@ -15,7 +21,13 @@ import {
 
 const activeOverlapConstraint = "appointments_no_active_overlap";
 
-type BookingErrorCode = "SERVICE_NOT_FOUND" | "SLOT_CONFLICT" | "CONFLICT_CHECK_TIMEOUT";
+type BookingErrorCode =
+  | "SERVICE_NOT_FOUND"
+  | "SLOT_CONFLICT"
+  | "CONFLICT_CHECK_TIMEOUT"
+  | "APPOINTMENT_NOT_FOUND"
+  | "APPOINTMENT_ALREADY_CANCELLED"
+  | "APPOINTMENT_ALREADY_STARTED";
 
 export class BookingError extends Error {
   constructor(public readonly code: BookingErrorCode, message: string) {
@@ -99,4 +111,24 @@ export async function getAppointmentAvailability(
 
   const slots = await listAvailableSlots(database, date, duration, clock());
   return { date, serviceId, timeZone: agendaTimeZone, slots };
+}
+
+export async function cancelAppointment(id: string, runInTransaction: RunInTransaction, clock: Clock) {
+  return runInTransaction(async (transaction) => {
+    const appointment = await lockAppointmentForCancellation(transaction, id);
+    if (!appointment) {
+      throw new BookingError("APPOINTMENT_NOT_FOUND", "Agendamento não encontrado.");
+    }
+    if (appointment.status === "CANCELLED") {
+      throw new BookingError("APPOINTMENT_ALREADY_CANCELLED", "O agendamento já está cancelado.");
+    }
+
+    // A wait for the row lock can extend past the scheduled start.
+    const cancelledAt = clock();
+    if (appointment.startsAt.getTime() <= cancelledAt.getTime()) {
+      throw new BookingError("APPOINTMENT_ALREADY_STARTED", "O agendamento já atingiu o horário de início.");
+    }
+
+    return markAppointmentCancelled(transaction, id, cancelledAt);
+  });
 }

@@ -26,6 +26,7 @@ export class AppointmentValidationError extends Error {
 }
 
 const phonePattern = /^\+[1-9]\d{7,14}$/;
+const appointmentIdPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const timestampPattern =
   /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.(\d+))?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/i;
 
@@ -64,6 +65,10 @@ export function isCalendarDate(value: unknown): value is string {
 
 export function isServiceId(value: unknown): value is string {
   return typeof value === "string" && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(value);
+}
+
+export function isAppointmentId(value: unknown): value is string {
+  return typeof value === "string" && appointmentIdPattern.test(value);
 }
 
 export function validateCustomer(customerName: unknown, customerPhone: unknown) {

@@ -4,13 +4,16 @@ import type { RunInTransaction } from "../../db/transaction";
 import { sendError } from "../../http/errors";
 import type { Clock } from "./clock";
 import { findAppointment, listAppointments } from "./repository";
-import { AppointmentValidationError, isCalendarDate, isServiceId } from "./rules";
-import { BookingError, createAppointment, getAppointmentAvailability } from "./service";
+import { AppointmentValidationError, isAppointmentId, isCalendarDate, isServiceId } from "./rules";
+import { BookingError, cancelAppointment, createAppointment, getAppointmentAvailability } from "./service";
 
 const statusByCode = {
   SERVICE_NOT_FOUND: 404,
   SLOT_CONFLICT: 409,
   CONFLICT_CHECK_TIMEOUT: 503,
+  APPOINTMENT_NOT_FOUND: 404,
+  APPOINTMENT_ALREADY_CANCELLED: 409,
+  APPOINTMENT_ALREADY_STARTED: 409,
 };
 
 export function createPostAppointmentHandler(runInTransaction: RunInTransaction, clock: Clock): RequestHandler {
@@ -71,7 +74,7 @@ export function createListAppointmentsHandler(database: Queryable): RequestHandl
 export function createGetAppointmentHandler(database: Queryable): RequestHandler {
   return async (request, response) => {
     const { id } = request.params;
-    if (typeof id !== "string" || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) {
+    if (!isAppointmentId(id)) {
       sendError(response, 400, "INVALID_APPOINTMENT_ID", "Informe um UUID válido.", { field: "id" });
       return;
     }
@@ -83,6 +86,27 @@ export function createGetAppointmentHandler(database: Queryable): RequestHandler
     }
 
     response.json(appointment);
+  };
+}
+
+export function createCancelAppointmentHandler(runInTransaction: RunInTransaction, clock: Clock): RequestHandler {
+  return async (request, response) => {
+    const { id } = request.params;
+    if (!isAppointmentId(id)) {
+      sendError(response, 400, "INVALID_APPOINTMENT_ID", "Informe um UUID válido.", { field: "id" });
+      return;
+    }
+
+    try {
+      const appointment = await cancelAppointment(id, runInTransaction, clock);
+      response.json(appointment);
+    } catch (error) {
+      if (error instanceof BookingError) {
+        sendError(response, statusByCode[error.code], error.code, error.message);
+        return;
+      }
+      throw error;
+    }
   };
 }
 

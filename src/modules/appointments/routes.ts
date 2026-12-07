@@ -4,6 +4,7 @@ import type { RunInTransaction } from "../../db/transaction";
 import { sendError } from "../../http/errors";
 import type { Clock } from "./clock";
 import {
+  createCancelAppointmentHandler,
   createGetAppointmentHandler,
   createGetAvailabilityHandler,
   createListAppointmentsHandler,
@@ -42,6 +43,7 @@ export function createAppointmentsRouter(database: Queryable, runInTransaction: 
   router.get("/availability", createGetAvailabilityHandler(database, clock));
   router.get("/:id", createGetAppointmentHandler(database));
   router.post("/", requireJson, json({ strict: false }), createPostAppointmentHandler(runInTransaction, clock));
+  router.patch("/:id/cancel", createCancelAppointmentHandler(runInTransaction, clock));
   router.use(handleJsonError);
   return router;
 }

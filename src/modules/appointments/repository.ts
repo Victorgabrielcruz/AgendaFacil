@@ -83,6 +83,26 @@ export async function findAppointment(database: Queryable, id: string) {
   return result.rows[0];
 }
 
+export async function lockAppointmentForCancellation(transaction: Queryable, id: string) {
+  const result = await transaction.query<Pick<Appointment, "status" | "startsAt">>(`
+    SELECT status, starts_at AS "startsAt"
+    FROM appointments
+    WHERE id = $1::uuid
+    FOR NO KEY UPDATE
+  `, [id]);
+  return result.rows[0];
+}
+
+export async function markAppointmentCancelled(transaction: Queryable, id: string, cancelledAt: Date) {
+  const result = await transaction.query<Appointment>(`
+    UPDATE appointments
+    SET status = 'CANCELLED', cancelled_at = $2::timestamptz
+    WHERE id = $1::uuid
+    RETURNING ${appointmentColumns}
+  `, [id, cancelledAt]);
+  return result.rows[0];
+}
+
 export async function listAvailableSlots(
   database: Queryable,
   date: string,
