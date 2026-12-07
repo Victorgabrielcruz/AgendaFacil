@@ -15,6 +15,7 @@
     "db:seed": "node dist/db/cli.js seed",
     "test:unit": "npm run build && jest --runInBand test/unit",
     "test:integration": "npm run build && jest --runInBand test/integration",
+    "test:bdd": "npm run build && cucumber-js",
     "verify:openapi": "node scripts/validate-openapi.mjs",
     "verify:smoke": "node scripts/smoke.mjs"
   },
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@apidevtools/swagger-parser": "13.1.0",
+    "@cucumber/cucumber": "12.9.0",
     "@types/express": "5.0.6",
     "@types/node": "24.19.4",
     "@types/pg": "8.23.1",
