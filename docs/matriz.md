@@ -1,6 +1,6 @@
 # Matriz de requisitos e verificações
 
-Os requisitos funcionais vêm da página 1 do enunciado. As regras de negócio e os endpoints sugeridos estão na página 2. A matriz cobre a frente da API e usa as decisões documentadas pela equipe.
+Os requisitos funcionais vêm da página 1 do enunciado. As regras de negócio e os endpoints sugeridos estão na página 2. A matriz cobre a API e os cenários BDD com as decisões documentadas pela equipe.
 
 | Requisito | Comportamento verificado | Etapa e evidência | Teste |
 | --- | --- | --- | --- |
@@ -17,3 +17,20 @@ Os requisitos funcionais vêm da página 1 do enunciado. As regras de negócio e
 | RN06 | Libera o intervalo quando o cancelamento é persistido. | [V07](../evidence/api/v07.md) | Integração de disponibilidade e nova criação no intervalo. |
 | RN07 | Completa as validações e o commit antes de confirmar a reserva. | [V05](../evidence/api/v05.md) | Teste HTTP com transação e leitura em conexão independente. |
 | Reprodução | Compila, executa as suítes e verifica contrato e seis operações pelo HTTP. | [V08](../evidence/api/v08.md) | [Workflow](../.github/workflows/ci.yml), [smoke](../scripts/smoke.mjs) e execução no Swagger. |
+
+## Cobertura BDD
+
+As tags `@B01` a `@B10` identificam os grupos de cenários. O índice das evidências liga cada exemplo à sua linha no Gherkin e ao resultado em ambas as execuções completas. [Índice de cenários e resultados](../evidence/bdd/README.md#cenários-e-resultados)
+
+| Cenário | Requisitos e regras | Etapa | Feature | Evidência |
+| --- | --- | --- | --- | --- |
+| B01 · Catálogo com preço e duração | RF01 | M02 | [Catálogo](../test/bdd/features/catalogo.feature) | [Execução M02](../evidence/bdd/M02.ndjson) |
+| B02 · Criação e consulta em lista e por UUID | RF02, RF03, RN07 | M02 | [Consulta](../test/bdd/features/consulta.feature) | [Execução M02](../evidence/bdd/M02.ndjson) |
+| B03 · Sobreposição parcial | RF02, RF05, RN04 | M03 | [Regras](../test/bdd/features/regras.feature) | [Execução M03](../evidence/bdd/M03.ndjson) |
+| B04 · Reservas adjacentes | RF02, RF05, RN04 | M03 | [Regras](../test/bdd/features/regras.feature) | [Execução M03](../evidence/bdd/M03.ndjson) |
+| B05 · Nome, contato, serviço, data e grade | RF02, RN01, RN02, RN03, RN07 | M04 | [Validações](../test/bdd/features/validacoes.feature) | [Execução M04](../evidence/bdd/M04.ndjson) |
+| B06 · Cancelamento, histórico e novo agendamento | RF04, RF05, RN06 | M03 | [Regras](../test/bdd/features/regras.feature) | [Execução M03](../evidence/bdd/M03.ndjson) |
+| B07 · Domingo e limite das 18h | RF02, RF05, RN03, RN07 | M04 | [Expediente](../test/bdd/features/expediente.feature) | [Execução M04](../evidence/bdd/M04.ndjson) |
+| B08 · Erros de consulta e disponibilidade | RF03, RF05 | M04 | [Erros](../test/bdd/features/erros.feature) | [Execução M04](../evidence/bdd/M04.ndjson) |
+| B09 · Cancelamento ausente, inválido, repetido e no início | RF04, RN05 | M04 | [Erros](../test/bdd/features/erros.feature) | [Execução M04](../evidence/bdd/M04.ndjson) |
+| B10 · Disputa entre dois pedidos | RF02, RF05, RN04, RN07 | M04 | [Concorrência](../test/bdd/features/concorrencia.feature) | [Execução M04](../evidence/bdd/M04.ndjson) |

@@ -9,3 +9,7 @@ A aplicação é um monólito modular MVC em Node.js, TypeScript e Express. Os m
 Na criação, o serviço valida cliente, serviço e intervalo. A restrição GiST garante a ausência de sobreposição entre intervalos ativos no banco. Uma reserva de 10h a 10h45 continua permitindo outro atendimento exatamente às 10h45. O teste concorrente demonstrou um `201` e um `409` para solicitações parcialmente sobrepostas. O cancelamento preserva o registro e libera o intervalo no commit. Na verificação, foi possível criar outra reserva no mesmo intervalo e consultar os dois registros com estados distintos. [Criação transacional](../evidence/api/v05.md) · [Cancelamento](../evidence/api/v07.md)
 
 Os testes unitários usam um relógio controlado para validar os limites do expediente e as entradas. Os testes de integração chamam os endpoints por HTTP e inspecionam o estado em um PostgreSQL isolado. A distribuição inclui Swagger UI, validação da especificação e um smoke que percorre as seis operações de negócio com uma reserva fictícia. [Matriz de requisitos e testes](matriz.md) · [Evidência de reprodução](../evidence/api/v08.md)
+
+## Desafio 1 — BDD
+
+A seção BDD descreve os cenários, o ambiente de execução e os resultados das duas rodadas registradas. [Relatório técnico de BDD](relatorio/index.html)
