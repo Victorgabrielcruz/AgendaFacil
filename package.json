@@ -1,0 +1,37 @@
+{
+  "name": "agendafacil",
+  "version": "0.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.x"
+  },
+  "packageManager": "npm@11.17.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "db:migrate": "node dist/db/cli.js migrate",
+    "db:seed": "node dist/db/cli.js seed",
+    "test:unit": "npm run build && jest --runInBand test/unit",
+    "test:integration": "npm run build && jest --runInBand test/integration",
+    "verify:openapi": "node scripts/validate-openapi.mjs",
+    "verify:smoke": "node scripts/smoke.mjs"
+  },
+  "scarfSettings": {
+    "enabled": false
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1",
+    "swagger-ui-dist": "5.36.0"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "jest": "30.5.2",
+    "typescript": "5.9.3"
+  }
+}
