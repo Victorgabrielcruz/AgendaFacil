@@ -12,6 +12,7 @@ FROM node-base AS runtime
 ENV NODE_ENV=production
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
+COPY db ./db
 USER node
 EXPOSE 3000
-CMD ["node", "dist/server.js"]
+CMD ["sh", "-c", "npm run db:migrate && npm run db:seed && exec node dist/server.js"]
