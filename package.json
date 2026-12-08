@@ -16,6 +16,7 @@
     "test:unit": "npm run build && jest --runInBand test/unit",
     "test:integration": "npm run build && jest --runInBand test/integration",
     "test:bdd": "npm run build && cucumber-js",
+    "test:fault": "npm run build && jest --runInBand test/fault",
     "verify:openapi": "node scripts/validate-openapi.mjs",
     "verify:smoke": "node scripts/smoke.mjs"
   },
