@@ -21,3 +21,11 @@ O experimento avaliou a consistência da agenda após três falhas controladas e
 No caso F01, a criação executou o INSERT e a transação sofreu um erro antes do commit. A API retornou `500` e a outra conexão encontrou zero linhas, com horário livre. No caso F02, o PostgreSQL encerrou a consulta atrasada em 251 ms sob o limite de 250 ms. A API retornou `503`, nenhuma tentativa de INSERT foi registrada e as duas leituras ficaram vazias. No caso F03, o UPDATE chegou ao estado `CANCELLED` dentro da transação. Após o erro e o rollback, a reserva original continuou `CONFIRMED`, com `cancelledAt` nulo, e a tentativa de reagendar recebeu `409`. [Observações em JSON](../evidence/fault/resultados.json)
 
 Os resultados indicam que a aplicação preservou as regras de disponibilidade nos pontos exercitados. O retorno genérico dos dois `500` pode ser complementado por logs internos com a etapa e o SQLSTATE. Para avaliar a pré-checagem, as métricas de latência e cancelamento da consulta permitem acompanhar o comportamento antes de alterar o limite de tempo. [Análise e melhorias](../evidence/fault/README.md#análise)
+
+## Desafio 3 — Desempenho
+
+O k6 exercita seis operações HTTP em dois níveis de carga constante, com 10 e 30 usuários virtuais e uma pausa de 500 ms entre chamadas. Cada endpoint tem três repetições por condição. Cada rodada tem 10 s de aquecimento e 60 s de medição em fases separadas, com reset do banco isolado e as mesmas fixtures antes de cada fase. Os checks verificam o código HTTP e os dados retornados. [Protocolo e reprodução](desempenho.md) · [Matriz dos cenários](matriz.md#desempenho)
+
+A consolidação registra a latência média, o p95, as requisições por segundo e a taxa de erros por rodada. A comparação por endpoint usa a mediana de cada métrica nas três repetições de cada condição e preserva o p95 individual para consulta. [Consolidador](../perf/report.mjs)
+
+Os testes técnicos verificam os cenários, o isolamento e o processamento da matriz. A análise de desempenho e as conclusões comparativas dependem das 36 rodadas oficiais. [Evidências técnicas](../evidence/performance/README.md)

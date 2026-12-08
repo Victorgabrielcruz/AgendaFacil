@@ -38,9 +38,20 @@ jobs:
         run: |
           docker compose up -d --build --wait --wait-timeout 60 api
           docker compose exec -T api npm run verify:smoke
+      - name: Verificar scripts de desempenho e smoke k6
+        env:
+          PERF_OUTPUT_BIND: ${{ runner.temp }}/agendafacil-k6
+        run: |
+          PERF_DB_PASSWORD="$(openssl rand -hex 32)"
+          echo "::add-mask::$PERF_DB_PASSWORD"
+          PERF_DATABASE_URL="$(printf '%s://%s:%s@%s:%s/%s' postgresql agenda_perf "$PERF_DB_PASSWORD" perf-db 5432 agenda_perf)"
+          echo "::add-mask::$PERF_DATABASE_URL"
+          export PERF_DB_PASSWORD PERF_DATABASE_URL
+          docker compose --profile perf up -d --build --wait --wait-timeout 60 perf-api
+          docker compose --profile perf run --rm --build perf-runner sh -ec 'npm run test:perf && npm run perf -- --suite smoke --run ci-preflight'
       - name: Diagnóstico da API em caso de falha
         if: failure()
-        run: docker compose --profile test logs --tail 100
+        run: docker compose --profile test --profile perf logs --tail 100
       - name: Remover ambiente temporário
         if: always()
-        run: docker compose --profile test down --volumes
+        run: docker compose --profile test --profile perf down --volumes

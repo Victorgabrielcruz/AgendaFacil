@@ -70,4 +70,5 @@ Em outro terminal, execute `npm run verify:smoke`. Caso altere `PORT` no servido
 - [Relatório do trabalho](docs/relatorio.md)
 - [Evidências e cenários BDD](evidence/bdd/README.md)
 - [Evidências de injeção de falhas](evidence/fault/README.md)
-- [Roteiro de demonstração de BDD e falhas](docs/roteiro.md)
+- [Protocolo e execução de desempenho com k6](docs/desempenho.md)
+- [Roteiro de demonstração](docs/roteiro.md)

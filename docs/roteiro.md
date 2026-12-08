@@ -54,3 +54,15 @@ A saída esperada contém quatro testes aprovados e quatro registros `FAULT_EVID
 ```sh
 docker compose -p agendafacil-demo-fault --profile test down --volumes
 ```
+
+## Desempenho
+
+1. Mostre os seis endpoints e os checks do smoke. Explique o reset do banco de desempenho e como os alvos de criação e cancelamento se mantêm independentes. [Protocolo e comandos](desempenho.md) · [Evidências técnicas](../evidence/performance/README.md)
+2. Para demonstrar uma dupla em disponibilidade, configure a credencial do banco, o SHA, a máquina e os operadores conforme o protocolo. Execute o comando abaixo. A dupla aquece cada condição por 10 s e mede 60 s. Use o modo `--preflight` para um ensaio curto.
+3. Abra a comparação oficial quando disponível. Mostre média, p95, requisições/s e taxa de erros, compare as medianas e confira a dispersão do p95 nas três repetições de cada condição. Explique as condições do ambiente e a pausa entre requisições.
+
+```powershell
+docker compose -p agendafacil-demo-perf --profile perf up -d --build --wait perf-api
+docker compose -p agendafacil-demo-perf --profile perf run --rm --build -e PERF_RUN_SHA -e PERF_MACHINE -e PERF_OPERATORS perf-runner sh -ec 'npm run perf -- --suite pair --endpoint availability --run dupla-demonstracao --sha "$PERF_RUN_SHA" --machine "$PERF_MACHINE" --operators "$PERF_OPERATORS"'
+docker compose -p agendafacil-demo-perf --profile perf down --volumes
+```
