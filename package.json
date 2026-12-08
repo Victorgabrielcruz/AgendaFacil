@@ -20,6 +20,7 @@
     "verify:openapi": "node scripts/validate-openapi.mjs",
     "verify:smoke": "node scripts/smoke.mjs",
     "perf": "node perf/run.mjs",
+    "perf:report": "node perf/report.mjs",
     "test:perf": "node --test perf/test/*.test.mjs"
   },
   "scarfSettings": {
