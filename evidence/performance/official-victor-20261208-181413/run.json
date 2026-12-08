@@ -1,0 +1,24 @@
+{
+  "run": "official-victor-20261208-181413",
+  "kind": "official",
+  "scope": "full",
+  "endpoint": null,
+  "sha": "ce5bc4269fdf0365ee19efa75998e3e107d4346c",
+  "fingerprint": "2cc8a04db6c0d31ca8a44c70bc2dd9b65d86dc59b23d0fc142eca59a4b1dcfc3",
+  "machine": "VICTOR_PC / Windows 10.0.26300.0",
+  "operators": "Víctor e Matheus",
+  "k6": "k6 v2.0.0+dirty (commit/8c3be52cc1-dirty, go1.26.3, linux/amd64)",
+  "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "database": "agenda_perf",
+  "pacingSeconds": 0.5,
+  "anchor": "2026-12-15",
+  "startedAt": "2026-12-08T21:18:23.129Z",
+  "runtime": {
+    "node": "v24.19.0",
+    "os": "linux 6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 5 8500G w/ Radeon 740M Graphics",
+    "logicalCpusSeen": 12,
+    "memorySeenBytes": 7852994560
+  }
+}
