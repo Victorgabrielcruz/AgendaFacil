@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-07T12:51:11.646Z",
+  "finishedAt": "2026-12-07T12:51:12.701Z",
+  "summary": {
+    "requests": 2,
+    "rps": 1.9878580378696358,
+    "meanMs": 1.5909415,
+    "p95Ms": 2.31701695,
+    "operationErrorRate": 1,
+    "operationErrors": 2,
+    "successfulOperations": 0,
+    "httpErrors": 0,
+    "nativeHttpFailureRate": 0,
+    "semanticErrors": 2,
+    "exhausted": 0
+  }
+}

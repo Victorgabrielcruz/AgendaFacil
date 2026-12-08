@@ -1,0 +1,132 @@
+{
+  "kind": "preflight",
+  "officialRoundsExecuted": 0,
+  "officialRoundsPlanned": 36,
+  "source": {
+    "run": "completo-tecnico",
+    "kind": "preflight",
+    "scope": "full",
+    "endpoint": null,
+    "sha": "656fe3b3e1e792ac736aec8f15a9f0a0899b5c2c",
+    "fingerprint": "d5f16b73f349428c6f3dfb4c381e2a9fd5e0f76560ec746e75cfd287e0410dc1",
+    "machine": null,
+    "operators": null,
+    "k6": "k6 v2.0.0+dirty (commit/8c3be52cc1-dirty, go1.26.3, linux/amd64)",
+    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+    "database": "agenda_perf",
+    "pacingSeconds": 0.5,
+    "anchor": "2026-12-14",
+    "startedAt": "2026-12-07T12:51:21.293Z",
+    "runtime": {
+      "node": "v24.19.0",
+      "os": "linux 6.6.87.2-microsoft-standard-WSL2",
+      "arch": "x64",
+      "cpu": "AMD Ryzen 5 8500G w/ Radeon 740M Graphics",
+      "logicalCpusSeen": 12,
+      "memorySeenBytes": 7852994560
+    }
+  },
+  "databaseIsolation": {
+    "agenda_dev": 1,
+    "agenda_test": 1,
+    "agenda_perf": 0,
+    "testDatabaseUrlRejected": true
+  },
+  "unitTests": {
+    "passed": 6
+  },
+  "smoke": [
+    {
+      "id": "availability-S1",
+      "requests": 4,
+      "operationErrors": 0,
+      "targets": 0,
+      "writes": 0
+    },
+    {
+      "id": "by-id-S1",
+      "requests": 4,
+      "operationErrors": 0,
+      "targets": 14,
+      "writes": 0
+    },
+    {
+      "id": "cancel-S1",
+      "requests": 4,
+      "operationErrors": 0,
+      "targets": 4000,
+      "writes": 4
+    },
+    {
+      "id": "create-S1",
+      "requests": 4,
+      "operationErrors": 0,
+      "targets": 4000,
+      "writes": 4
+    },
+    {
+      "id": "list-S1",
+      "requests": 4,
+      "operationErrors": 0,
+      "targets": 0,
+      "writes": 0
+    },
+    {
+      "id": "services-S1",
+      "requests": 4,
+      "operationErrors": 0,
+      "targets": 0,
+      "writes": 0
+    }
+  ],
+  "invalidResponse": {
+    "httpStatus": 200,
+    "requests": 2,
+    "rps": 1.9878580378696358,
+    "meanMs": 1.5909415,
+    "p95Ms": 2.31701695,
+    "operationErrorRate": 1,
+    "operationErrors": 2,
+    "successfulOperations": 0,
+    "httpErrors": 0,
+    "nativeHttpFailureRate": 0,
+    "semanticErrors": 2,
+    "exhausted": 0
+  },
+  "pair": {
+    "rounds": 2,
+    "endpoint": "availability",
+    "vusers": [
+      10,
+      30
+    ],
+    "measurementSeconds": 1,
+    "warmupSeconds": 1
+  },
+  "matrix": {
+    "measurementSeconds": 1,
+    "warmupSeconds": 1,
+    "groups": {
+      "catalog-list": {
+        "rounds": 12,
+        "requests": 480,
+        "errors": 0
+      },
+      "by-id-availability": {
+        "rounds": 12,
+        "requests": 480,
+        "errors": 0
+      },
+      "create-cancel": {
+        "rounds": 12,
+        "requests": 480,
+        "errors": 0
+      }
+    }
+  },
+  "report": {
+    "rounds": 36,
+    "comparisons": 24,
+    "mediansRecalculated": true
+  }
+}

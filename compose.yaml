@@ -10,7 +10,7 @@ services:
       - "127.0.0.1:${API_PORT:-3000}:3000"
     networks:
       - development
-    healthcheck:
+    healthcheck: &api-health
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health', {signal: AbortSignal.timeout(3000)}).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 3s
       timeout: 4s
@@ -61,11 +61,59 @@ services:
     networks:
       - testing
 
+  perf-db:
+    profiles:
+      - perf
+    image: *postgres-image
+    environment:
+      POSTGRES_USER: agenda_perf
+      POSTGRES_PASSWORD: "${PERF_DB_PASSWORD:-}"
+      POSTGRES_DB: agenda_perf
+    volumes:
+      - perf-data:/var/lib/postgresql/data
+    networks:
+      - performance
+    healthcheck: *postgres-health
+
+  perf-api:
+    profiles:
+      - perf
+    build: .
+    depends_on:
+      perf-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "${PERF_DATABASE_URL:-}"
+    networks:
+      - performance
+    healthcheck: *api-health
+
+  perf-runner:
+    profiles:
+      - perf
+    build:
+      context: .
+      target: perf-runner
+    depends_on:
+      perf-api:
+        condition: service_healthy
+    environment:
+      PERF_DATABASE_URL: "${PERF_DATABASE_URL:-}"
+      PERF_OUTPUT_DIR: /runs
+      K6_NO_USAGE_REPORT: "true"
+    volumes:
+      - "${PERF_OUTPUT_BIND:-./perf-results}:/runs"
+    networks:
+      - performance
+
 networks:
   development:
   testing:
+    internal: true
+  performance:
     internal: true
 
 volumes:
   dev-data:
   test-data:
+  perf-data:

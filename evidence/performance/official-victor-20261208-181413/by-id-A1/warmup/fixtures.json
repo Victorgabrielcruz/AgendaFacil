@@ -1,0 +1,158 @@
+{
+  "targets": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T12:00:00.000Z",
+      "endsAt": "2026-12-15T12:30:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T12:30:00.000Z",
+      "endsAt": "2026-12-15T13:00:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T13:00:00.000Z",
+      "endsAt": "2026-12-15T13:30:00.000Z",
+      "status": "CANCELLED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T13:30:00.000Z",
+      "endsAt": "2026-12-15T14:00:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T14:00:00.000Z",
+      "endsAt": "2026-12-15T14:30:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T14:30:00.000Z",
+      "endsAt": "2026-12-15T15:00:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T15:00:00.000Z",
+      "endsAt": "2026-12-15T15:30:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T15:30:00.000Z",
+      "endsAt": "2026-12-15T16:00:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000009",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T16:00:00.000Z",
+      "endsAt": "2026-12-15T16:30:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000a",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T16:30:00.000Z",
+      "endsAt": "2026-12-15T17:00:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000b",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T17:00:00.000Z",
+      "endsAt": "2026-12-15T17:30:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000c",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T17:30:00.000Z",
+      "endsAt": "2026-12-15T18:00:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000d",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T18:00:00.000Z",
+      "endsAt": "2026-12-15T18:30:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000e",
+      "serviceId": "corte",
+      "customerName": "Cliente Fictício de Desempenho",
+      "customerPhone": "+5500000000001",
+      "startsAt": "2026-12-15T18:30:00.000Z",
+      "endsAt": "2026-12-15T19:00:00.000Z",
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "cancelledAt": null
+    }
+  ]
+}

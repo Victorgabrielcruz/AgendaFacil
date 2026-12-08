@@ -1,0 +1,70 @@
+{
+  "id": "by-id-A2",
+  "endpoint": "by-id",
+  "condition": "A",
+  "repetition": 2,
+  "vus": 10,
+  "seconds": 60,
+  "warmupSeconds": 10,
+  "kind": "official",
+  "sha": "ce5bc4269fdf0365ee19efa75998e3e107d4346c",
+  "fingerprint": "2cc8a04db6c0d31ca8a44c70bc2dd9b65d86dc59b23d0fc142eca59a4b1dcfc3",
+  "warmup": {
+    "startedAt": "2026-12-08T21:34:53.890Z",
+    "finishedAt": "2026-12-08T21:35:04.017Z",
+    "summary": {
+      "requests": 200,
+      "rps": 19.86194818054484,
+      "meanMs": 2.679190104999998,
+      "p95Ms": 4.07935345,
+      "operationErrorRate": 0,
+      "operationErrors": 0,
+      "successfulOperations": 200,
+      "httpErrors": 0,
+      "nativeHttpFailureRate": 0,
+      "semanticErrors": 0,
+      "exhausted": 0
+    },
+    "seedChecksum": "6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729",
+    "datasetChecksum": "37217d6c3ab01d22029e1aa8366495ef7b9b9367b85cb022aa7f164886cf0509",
+    "targets": 14,
+    "before": {
+      "total": 16,
+      "cancelled": 2
+    },
+    "after": {
+      "total": 16,
+      "cancelled": 2
+    },
+    "writes": 0
+  },
+  "measured": {
+    "startedAt": "2026-12-08T21:35:04.033Z",
+    "finishedAt": "2026-12-08T21:36:04.519Z",
+    "summary": {
+      "requests": 1200,
+      "rps": 19.858674441271603,
+      "meanMs": 2.8214461933333363,
+      "p95Ms": 4.14732975,
+      "operationErrorRate": 0,
+      "operationErrors": 0,
+      "successfulOperations": 1200,
+      "httpErrors": 0,
+      "nativeHttpFailureRate": 0,
+      "semanticErrors": 0,
+      "exhausted": 0
+    },
+    "seedChecksum": "6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729",
+    "datasetChecksum": "37217d6c3ab01d22029e1aa8366495ef7b9b9367b85cb022aa7f164886cf0509",
+    "targets": 14,
+    "before": {
+      "total": 16,
+      "cancelled": 2
+    },
+    "after": {
+      "total": 16,
+      "cancelled": 2
+    },
+    "writes": 0
+  }
+}

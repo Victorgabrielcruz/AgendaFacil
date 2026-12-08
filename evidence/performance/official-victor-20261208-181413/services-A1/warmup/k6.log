@@ -1,0 +1,1 @@
+{"requests":200,"rps":19.882858856590286,"meanMs":2.2185015800000008,"p95Ms":3.618237949999997,"operationErrorRate":0,"operationErrors":0,"successfulOperations":200,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":0,"exhausted":0}

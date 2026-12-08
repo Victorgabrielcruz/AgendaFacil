@@ -1,5 +1,6 @@
 node_modules/
 dist/
+/perf-results/
 .env
 .env.*
 !.env.example

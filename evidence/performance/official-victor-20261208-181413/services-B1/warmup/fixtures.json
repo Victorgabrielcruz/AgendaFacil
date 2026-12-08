@@ -1,0 +1,28 @@
+{
+  "catalog": [
+    {
+      "id": "barba",
+      "name": "Barba",
+      "description": "Aparar e modelar a barba",
+      "priceCents": 5000,
+      "currency": "BRL",
+      "durationMinutes": 45
+    },
+    {
+      "id": "combo",
+      "name": "Combo",
+      "description": "Corte de cabelo e barba",
+      "priceCents": 7500,
+      "currency": "BRL",
+      "durationMinutes": 60
+    },
+    {
+      "id": "corte",
+      "name": "Corte",
+      "description": "Corte de cabelo",
+      "priceCents": 4000,
+      "currency": "BRL",
+      "durationMinutes": 30
+    }
+  ]
+}

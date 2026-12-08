@@ -44,3 +44,16 @@ As tags `@B01` a `@B10` identificam os grupos de cenários. O índice das evidê
 | F02 · Atraso na pré-checagem | RF02, RF05, RN07 | G03 | [Timeout](../test/fault/pre-checagem-timeout.test.cjs) | `503`, `57014`, zero tentativas de INSERT e duas leituras vazias. |
 | F03 · Erro após UPDATE | RF04, RF05, RN05, RN06 | G04 | [Rollback do cancelamento](../test/fault/cancelamento-rollback.test.cjs) | `500`, reserva confirmada e novo pedido recebe `409`. |
 | Reprodução e análise | Entregáveis da injeção de falhas | G05 | [Execução no Compose](../evidence/fault/README.md#reprodução) | [Respostas, estado persistido e análise](../evidence/fault/README.md#resultados-observados). |
+
+## Desempenho
+
+| Cenário | Requisitos | Verificação em cada chamada |
+| --- | --- | --- |
+| P01 · Catálogo | RF01 | HTTP 200 e catálogo com preço e duração. |
+| P02 · Criação | RF02, RF05 | HTTP 201, campos do agendamento, horário e cabeçalho Location. |
+| P03 · Listagem | RF03 | HTTP 200, paginação, ordem e registros esperados. |
+| P04 · Consulta por UUID | RF03 | HTTP 200 e campos da reserva solicitada. |
+| P05 · Cancelamento | RF04, RF05 | HTTP 200, estado CANCELLED e data de cancelamento. |
+| P06 · Disponibilidade | RF05 | HTTP 200 e horários livres previstos pelas fixtures. |
+
+A configuração oficial prevê três repetições por endpoint e por nível de carga. [Protocolo de execução](desempenho.md) · [Cenários k6](../perf/scenarios/agenda.js) · [Evidências técnicas](../evidence/performance/README.md)
