@@ -28,4 +28,6 @@ O k6 exercita seis operações HTTP em dois níveis de carga constante, com 10 e
 
 A consolidação registra a latência média, o p95, as requisições por segundo e a taxa de erros por rodada. A comparação por endpoint usa a mediana de cada métrica nas três repetições de cada condição e preserva o p95 individual para consulta. [Consolidador](../perf/report.mjs)
 
-Os testes técnicos verificam os cenários, o isolamento e o processamento da matriz. A análise de desempenho e as conclusões comparativas dependem das 36 rodadas oficiais. [Evidências técnicas](../evidence/performance/README.md)
+A coleta oficial foi executada em 8 de dezembro de 2026 no computador de Víctor, sobre `ce5bc4269fdf0365ee19efa75998e3e107d4346c`. As 36 rodadas registraram **86.035 requisições medidas sem erros**. O RPS mediano ficou próximo de 20 em A e 59 em B. Com 30 VUs, o p95 subiu nas seis operações e o maior p95 mediano foi o da criação, de 13,95 ms. [Comparação oficial](../evidence/performance/official-victor-20261208-181413/comparacao.md) · [Dados por rodada](../evidence/performance/official-victor-20261208-181413/rodadas.csv)
+
+Na rodada `cancel-B1`, os dados brutos registraram um recuo de 5,61 s no relógio, associado ao RPS de 65,88 naquela repetição. O valor original foi preservado e a mediana da condição B do cancelamento ficou em 59,33 RPS. A análise descreve a anomalia, a sensibilidade da comparação e as melhorias propostas. [Análise e limitações](../evidence/performance/official-victor-20261208-181413/analise.md)

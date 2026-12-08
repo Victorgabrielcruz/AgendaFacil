@@ -1,4 +1,10 @@
-# Desempenho — evidências do preflight
+# Evidências de desempenho
+
+## Coleta oficial de 8 de dezembro de 2026
+
+Foram registradas 36 rodadas de medição no candidato `ce5bc4269fdf0365ee19efa75998e3e107d4346c`, com 86.035 requisições e zero erros de operação. Cada rodada tem manifesto, fixtures, resumos, logs e dados brutos do aquecimento e da medição. [Metadados](./official-victor-20261208-181413/run.json) · [Comparação A/B](./official-victor-20261208-181413/comparacao.md) · [CSV por rodada](./official-victor-20261208-181413/rodadas.csv) · [Análise e ocorrência em cancel-B1](./official-victor-20261208-181413/analise.md)
+
+## Preflight
 
 O preflight de 7 de dezembro de 2026 usou o snapshot local `656fe3b3e1e792ac736aec8f15a9f0a0899b5c2c`, k6 2.0.0, Node.js 24.19.0 e PostgreSQL 17.12. O snapshot identifica o código exercitado nesta verificação. Os metadados de cada execução registram o ambiente e o checksum do código. [Protocolo](../../docs/desempenho.md) · [Resumo estruturado](preflight.json)
 
@@ -18,4 +24,4 @@ Cada pasta de rodada contém o resumo das fases e os arquivos NDJSON compactados
 - [Matriz técnica e comparação](preflight/completo-tecnico/comparacao.md) · [Rodadas em CSV](preflight/completo-tecnico/rodadas.csv) · [Comparação em CSV](preflight/completo-tecnico/comparacao.csv)
 - [Plano oficial de 36 rodadas](preflight/plano-oficial.json)
 
-A coleta oficial permanece pendente. A comparação acima descreve a execução técnica de 1 s. A análise do desempenho usará os resultados das rodadas oficiais de 60 s.
+A comparação desta seção descreve o ensaio técnico de 1 s. Os resultados oficiais estão no início da página.
