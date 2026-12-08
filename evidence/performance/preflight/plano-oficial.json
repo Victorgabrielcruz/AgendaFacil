@@ -1,0 +1,332 @@
+{
+  "kind": "official",
+  "suite": "full",
+  "pacingSeconds": 0.5,
+  "targetCapacity": 4000,
+  "rounds": [
+    {
+      "id": "services-A1",
+      "endpoint": "services",
+      "condition": "A",
+      "repetition": 1,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "services-B1",
+      "endpoint": "services",
+      "condition": "B",
+      "repetition": 1,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "services-A2",
+      "endpoint": "services",
+      "condition": "A",
+      "repetition": 2,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "services-B2",
+      "endpoint": "services",
+      "condition": "B",
+      "repetition": 2,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "services-A3",
+      "endpoint": "services",
+      "condition": "A",
+      "repetition": 3,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "services-B3",
+      "endpoint": "services",
+      "condition": "B",
+      "repetition": 3,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "list-A1",
+      "endpoint": "list",
+      "condition": "A",
+      "repetition": 1,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "list-B1",
+      "endpoint": "list",
+      "condition": "B",
+      "repetition": 1,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "list-A2",
+      "endpoint": "list",
+      "condition": "A",
+      "repetition": 2,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "list-B2",
+      "endpoint": "list",
+      "condition": "B",
+      "repetition": 2,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "list-A3",
+      "endpoint": "list",
+      "condition": "A",
+      "repetition": 3,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "list-B3",
+      "endpoint": "list",
+      "condition": "B",
+      "repetition": 3,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "by-id-A1",
+      "endpoint": "by-id",
+      "condition": "A",
+      "repetition": 1,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "by-id-B1",
+      "endpoint": "by-id",
+      "condition": "B",
+      "repetition": 1,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "by-id-A2",
+      "endpoint": "by-id",
+      "condition": "A",
+      "repetition": 2,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "by-id-B2",
+      "endpoint": "by-id",
+      "condition": "B",
+      "repetition": 2,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "by-id-A3",
+      "endpoint": "by-id",
+      "condition": "A",
+      "repetition": 3,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "by-id-B3",
+      "endpoint": "by-id",
+      "condition": "B",
+      "repetition": 3,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "availability-A1",
+      "endpoint": "availability",
+      "condition": "A",
+      "repetition": 1,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "availability-B1",
+      "endpoint": "availability",
+      "condition": "B",
+      "repetition": 1,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "availability-A2",
+      "endpoint": "availability",
+      "condition": "A",
+      "repetition": 2,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "availability-B2",
+      "endpoint": "availability",
+      "condition": "B",
+      "repetition": 2,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "availability-A3",
+      "endpoint": "availability",
+      "condition": "A",
+      "repetition": 3,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "availability-B3",
+      "endpoint": "availability",
+      "condition": "B",
+      "repetition": 3,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "create-A1",
+      "endpoint": "create",
+      "condition": "A",
+      "repetition": 1,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "create-B1",
+      "endpoint": "create",
+      "condition": "B",
+      "repetition": 1,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "create-A2",
+      "endpoint": "create",
+      "condition": "A",
+      "repetition": 2,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "create-B2",
+      "endpoint": "create",
+      "condition": "B",
+      "repetition": 2,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "create-A3",
+      "endpoint": "create",
+      "condition": "A",
+      "repetition": 3,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "create-B3",
+      "endpoint": "create",
+      "condition": "B",
+      "repetition": 3,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "cancel-A1",
+      "endpoint": "cancel",
+      "condition": "A",
+      "repetition": 1,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "cancel-B1",
+      "endpoint": "cancel",
+      "condition": "B",
+      "repetition": 1,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "cancel-A2",
+      "endpoint": "cancel",
+      "condition": "A",
+      "repetition": 2,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "cancel-B2",
+      "endpoint": "cancel",
+      "condition": "B",
+      "repetition": 2,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "cancel-A3",
+      "endpoint": "cancel",
+      "condition": "A",
+      "repetition": 3,
+      "vus": 10,
+      "seconds": 60,
+      "warmupSeconds": 10
+    },
+    {
+      "id": "cancel-B3",
+      "endpoint": "cancel",
+      "condition": "B",
+      "repetition": 3,
+      "vus": 30,
+      "seconds": 60,
+      "warmupSeconds": 10
+    }
+  ]
+}

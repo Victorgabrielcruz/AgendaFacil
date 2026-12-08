@@ -18,7 +18,9 @@
     "test:bdd": "npm run build && cucumber-js",
     "test:fault": "npm run build && jest --runInBand test/fault",
     "verify:openapi": "node scripts/validate-openapi.mjs",
-    "verify:smoke": "node scripts/smoke.mjs"
+    "verify:smoke": "node scripts/smoke.mjs",
+    "perf": "node perf/run.mjs",
+    "test:perf": "node --test perf/test/*.test.mjs"
   },
   "scarfSettings": {
     "enabled": false
