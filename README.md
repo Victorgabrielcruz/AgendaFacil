@@ -36,11 +36,12 @@ Acesse [Swagger UI](http://127.0.0.1:3000/docs/) ou consulte o [contrato OpenAPI
 docker compose --profile test run --rm --build checks npm run test:unit
 docker compose --profile test run --rm --build checks npm run test:integration
 docker compose --profile test run --rm --build checks npm run test:bdd
+docker compose --profile test run --rm --build checks npm run test:fault
 docker compose --profile test run --rm --build checks npm run verify:openapi
 docker compose exec -T api npm run verify:smoke
 ```
 
-O Jest de integração e o Cucumber usam o banco isolado `agenda_test`. A suíte BDD executa cenários em português por HTTP com relógio fixo e limpa a tabela de agendamentos entre cenários. O smoke usa a API de desenvolvimento, cria uma reserva fictícia e depois a cancela, deixando seu registro no histórico. As etapas automatizadas estão no [workflow da CI](.github/workflows/ci.yml).
+O Jest de integração, o Cucumber e a suíte de injeção de falhas usam o banco isolado `agenda_test`. A suíte BDD executa cenários em português por HTTP com relógio fixo e limpa a tabela de agendamentos entre cenários. O smoke usa a API de desenvolvimento, cria uma reserva fictícia e depois a cancela, deixando seu registro no histórico. As etapas automatizadas estão no [workflow da CI](.github/workflows/ci.yml).
 
 Para parar a aplicação e os serviços de teste, execute `docker compose --profile test down`. Acrescente `--volumes` quando quiser apagar os bancos daquele projeto Compose e recriá-los na próxima inicialização.
 
@@ -68,4 +69,5 @@ Em outro terminal, execute `npm run verify:smoke`. Caso altere `PORT` no servido
 - [Matriz de requisitos, testes e evidências](docs/matriz.md)
 - [Relatório do trabalho](docs/relatorio.md)
 - [Evidências e cenários BDD](evidence/bdd/README.md)
-- [Roteiro de demonstração BDD](docs/roteiro.md)
+- [Evidências de injeção de falhas](evidence/fault/README.md)
+- [Roteiro de demonstração de BDD e falhas](docs/roteiro.md)

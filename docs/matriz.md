@@ -34,3 +34,13 @@ As tags `@B01` a `@B10` identificam os grupos de cenários. O índice das evidê
 | B08 · Erros de consulta e disponibilidade | RF03, RF05 | M04 | [Erros](../test/bdd/features/erros.feature) | [Execução M04](../evidence/bdd/M04.ndjson) |
 | B09 · Cancelamento ausente, inválido, repetido e no início | RF04, RN05 | M04 | [Erros](../test/bdd/features/erros.feature) | [Execução M04](../evidence/bdd/M04.ndjson) |
 | B10 · Disputa entre dois pedidos | RF02, RF05, RN04, RN07 | M04 | [Concorrência](../test/bdd/features/concorrencia.feature) | [Execução M04](../evidence/bdd/M04.ndjson) |
+
+## Injeção de falhas
+
+| Caso | Requisitos e regras | Etapa | Teste | Resultado observado |
+| --- | --- | --- | --- | --- |
+| Referência | RF02, RF05, RN07 | G01 | [Reserva sem falha](../test/fault/referencia.test.cjs) | `201`, persistência e horário ocupado. |
+| F01 · Erro após INSERT | RF02, RF05, RN07 | G02 | [Rollback da criação](../test/fault/criacao-rollback.test.cjs) | `500`, zero linhas após rollback e horário livre. |
+| F02 · Atraso na pré-checagem | RF02, RF05, RN07 | G03 | [Timeout](../test/fault/pre-checagem-timeout.test.cjs) | `503`, `57014`, zero tentativas de INSERT e duas leituras vazias. |
+| F03 · Erro após UPDATE | RF04, RF05, RN05, RN06 | G04 | [Rollback do cancelamento](../test/fault/cancelamento-rollback.test.cjs) | `500`, reserva confirmada e novo pedido recebe `409`. |
+| Reprodução e análise | Entregáveis da injeção de falhas | G05 | [Execução no Compose](../evidence/fault/README.md#reprodução) | [Respostas, estado persistido e análise](../evidence/fault/README.md#resultados-observados). |

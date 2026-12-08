@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   verify:
-    name: Build, Jest, Cucumber, OpenAPI e smoke
+    name: Build, Jest, Cucumber, falhas, OpenAPI e smoke
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -24,13 +24,14 @@ jobs:
           persist-credentials: false
       - name: Validar configuração do Compose
         run: docker compose --profile test config --quiet
-      - name: Compilar e rodar Jest, Cucumber e OpenAPI
+      - name: Compilar e rodar Jest, Cucumber, falhas e OpenAPI
         run: |
           docker compose --profile test run --rm --build checks sh -ec '
             npm run build
             npm run test:unit
             npm run test:integration
             npm run test:bdd
+            npm run test:fault
             npm run verify:openapi
           '
       - name: Iniciar a API e rodar o smoke HTTP

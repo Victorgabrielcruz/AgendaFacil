@@ -1,0 +1,143 @@
+{
+  "verifiedOn": "2026-12-07",
+  "sourceBase": "af77bd99d8e620fd4217ef5f64249cb9c214cecf",
+  "bddTree": "9f89002c32d26719183d19eff673c496feb77edc",
+  "node": "24.19.0",
+  "postgres": "17.12",
+  "jest": {
+    "suites": 4,
+    "tests": 4,
+    "passed": 4
+  },
+  "observations": [
+    {
+      "task": "G01",
+      "connections": {
+        "database": "agenda_test",
+        "version": "17.12 (Debian 17.12-1.pgdg12+1)",
+        "readerPid": 194,
+        "writerPids": [
+          203
+        ]
+      },
+      "http": 201,
+      "location": "/appointments/7b3a8bde-5e16-44a5-a061-147c5cffc3c2",
+      "before": [],
+      "after": [
+        {
+          "id": "7b3a8bde-5e16-44a5-a061-147c5cffc3c2",
+          "status": "CONFIRMED",
+          "cancelledAt": null
+        }
+      ],
+      "slotBefore": true,
+      "slotAfter": false
+    },
+    {
+      "task": "G02",
+      "case": "F01",
+      "connections": {
+        "database": "agenda_test",
+        "version": "17.12 (Debian 17.12-1.pgdg12+1)",
+        "readerPid": 190,
+        "writerPids": [
+          193
+        ]
+      },
+      "http": 500,
+      "errorCode": "INTERNAL_ERROR",
+      "inTransaction": [
+        {
+          "id": "0b169de7-5067-4407-ba58-1ab744615fbb",
+          "status": "CONFIRMED",
+          "cancelledAt": null
+        }
+      ],
+      "visibleBeforeFailure": [],
+      "sqlState": "22012",
+      "afterRollback": [],
+      "slotAvailable": true
+    },
+    {
+      "task": "G03",
+      "case": "F02",
+      "connections": {
+        "database": "agenda_test",
+        "version": "17.12 (Debian 17.12-1.pgdg12+1)",
+        "readerPid": 178,
+        "writerPids": [
+          189
+        ]
+      },
+      "http": 503,
+      "errorCode": "CONFLICT_CHECK_TIMEOUT",
+      "checks": 1,
+      "insertAttempts": 0,
+      "statementTimeout": "250ms",
+      "sqlState": "57014",
+      "queryMs": 251,
+      "httpMs": 269,
+      "observationMs": 1203,
+      "immediately": [],
+      "later": [],
+      "slotAvailable": true
+    },
+    {
+      "task": "G04",
+      "case": "F03",
+      "connections": {
+        "database": "agenda_test",
+        "version": "17.12 (Debian 17.12-1.pgdg12+1)",
+        "readerPid": 174,
+        "writerPids": [
+          177,
+          177,
+          177
+        ]
+      },
+      "http": 500,
+      "errorCode": "INTERNAL_ERROR",
+      "beforeCancellation": [
+        {
+          "id": "48c0d849-02ec-44ec-9254-de0268fc15d1",
+          "status": "CONFIRMED",
+          "cancelledAt": null
+        }
+      ],
+      "inTransaction": [
+        {
+          "id": "48c0d849-02ec-44ec-9254-de0268fc15d1",
+          "status": "CANCELLED",
+          "cancelledAt": "2026-12-07T11:00:00.000Z"
+        }
+      ],
+      "visibleBeforeFailure": [
+        {
+          "id": "48c0d849-02ec-44ec-9254-de0268fc15d1",
+          "status": "CONFIRMED",
+          "cancelledAt": null
+        }
+      ],
+      "sqlState": "22012",
+      "afterRollback": [
+        {
+          "id": "48c0d849-02ec-44ec-9254-de0268fc15d1",
+          "status": "CONFIRMED",
+          "cancelledAt": null
+        }
+      ],
+      "slotAvailable": false,
+      "repeatBooking": {
+        "http": 409,
+        "errorCode": "SLOT_CONFLICT"
+      },
+      "finalRows": [
+        {
+          "id": "48c0d849-02ec-44ec-9254-de0268fc15d1",
+          "status": "CONFIRMED",
+          "cancelledAt": null
+        }
+      ]
+    }
+  ]
+}

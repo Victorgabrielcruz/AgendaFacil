@@ -13,3 +13,11 @@ Os testes unitários usam um relógio controlado para validar os limites do expe
 ## Desafio 1 — BDD
 
 A seção BDD descreve os cenários, o ambiente de execução e os resultados das duas rodadas registradas. [Relatório técnico de BDD](relatorio/index.html)
+
+## Desafio 2 — Injeção de falhas
+
+O experimento avaliou a consistência da agenda após três falhas controladas e usou como referência um POST válido que recebeu `201`. Uma dependência de teste envolve a transação real, injeta o erro e permite conferir o banco por outra conexão PostgreSQL. O fluxo HTTP e a persistência são os mesmos usados pela aplicação. [Implementação e resultados](../evidence/fault/README.md)
+
+No caso F01, a criação executou o INSERT e a transação sofreu um erro antes do commit. A API retornou `500` e a outra conexão encontrou zero linhas, com horário livre. No caso F02, o PostgreSQL encerrou a consulta atrasada em 251 ms sob o limite de 250 ms. A API retornou `503`, nenhuma tentativa de INSERT foi registrada e as duas leituras ficaram vazias. No caso F03, o UPDATE chegou ao estado `CANCELLED` dentro da transação. Após o erro e o rollback, a reserva original continuou `CONFIRMED`, com `cancelledAt` nulo, e a tentativa de reagendar recebeu `409`. [Observações em JSON](../evidence/fault/resultados.json)
+
+Os resultados indicam que a aplicação preservou as regras de disponibilidade nos pontos exercitados. O retorno genérico dos dois `500` pode ser complementado por logs internos com a etapa e o SQLSTATE. Para avaliar a pré-checagem, as métricas de latência e cancelamento da consulta permitem acompanhar o comportamento antes de alterar o limite de tempo. [Análise e melhorias](../evidence/fault/README.md#análise)
