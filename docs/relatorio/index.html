@@ -3,70 +3,497 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgendaFácil — Relatório técnico de BDD</title>
+  <title>AgendaFácil — Relatório do Trabalho Final de Teste de Software</title>
   <style>
+    @page {
+      size: A4;
+      margin: 3cm 2cm 2cm 3cm;
+      @bottom-right { content: counter(page); font: 9pt Arial, sans-serif; color: #555; }
+    }
+    @page :first { @bottom-right { content: none; } }
+
     :root {
-      color: #1c2930;
+      --ink: #1a1a1a;
+      --muted: #555;
+      --rule: #c4c4c4;
+      --head: #ececec;
+      --link: #0b4f8a;
+      --series-a: #257de0;
+      --series-b: #f47230;
+      color: var(--ink);
       background: #fff;
-      font-family: system-ui, sans-serif;
-      line-height: 1.55;
+      font-family: Arial, "Segoe UI", sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
     }
     body { margin: 0; }
-    main { max-width: 52rem; margin-inline: auto; padding: 2rem 1.25rem 3rem; }
-    header { border-bottom: 1px solid #b7c5cc; padding-bottom: 1.25rem; }
-    h1, h2 { line-height: 1.2; }
-    h1 { margin: .3rem 0 .85rem; }
-    h2 { margin-top: 1.75rem; }
-    p, ol { margin-block: .75rem; }
-    a { color: #064e66; }
-    code { overflow-wrap: anywhere; }
-    table { border-collapse: collapse; width: 100%; margin-top: .75rem; }
-    caption { text-align: left; font-weight: 600; margin-bottom: .35rem; }
-    th, td { border-bottom: 1px solid #b7c5cc; padding: .5rem; text-align: left; }
-    th { background: #edf3f6; }
+    main { max-width: 46rem; margin-inline: auto; padding: 2rem 1.25rem 3rem; }
+    h1, h2, h3 { line-height: 1.25; break-after: avoid; }
+    h2 { font-size: 14pt; margin: 2rem 0 .6rem; padding-bottom: .2rem; border-bottom: 1px solid var(--rule); }
+    h3 { font-size: 11.5pt; margin: 1.3rem 0 .4rem; }
+    p { margin: .55rem 0; text-align: justify; hyphens: auto; }
+    ul, ol { margin: .5rem 0; padding-left: 1.4rem; }
+    li { margin: .2rem 0; }
+    a { color: var(--link); text-decoration: none; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; overflow-wrap: anywhere; }
+    table { border-collapse: collapse; width: 100%; margin: .6rem 0 1rem; font-size: 9.5pt; line-height: 1.35; }
+    caption { caption-side: top; text-align: left; font-weight: 700; font-size: 9.5pt; margin-bottom: .3rem; }
+    th, td { border-bottom: 1px solid var(--rule); padding: .3rem .4rem; text-align: left; vertical-align: top; }
+    thead th { background: var(--head); border-bottom: 1px solid #888; }
+    td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    tr, table { break-inside: avoid; }
+    .fonte { font-size: 8.5pt; color: var(--muted); margin-top: -.6rem; margin-bottom: 1rem; text-align: left; }
+    pre.gherkin {
+      font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; line-height: 1.3;
+      background: #f6f6f6; border-left: 3px solid #999; padding: .4rem .7rem; margin: .4rem 0 .6rem;
+      white-space: pre-wrap; break-inside: avoid;
+    }
+    pre.gherkin b { color: #000; }
+    figure { margin: .8rem 0 1rem; break-inside: avoid; }
+    figcaption { font-size: 9.5pt; font-weight: 700; margin-bottom: .3rem; }
+    figure svg { width: 100%; height: auto; display: block; }
+
+    .capa { min-height: 24.5cm; display: flex; flex-direction: column; text-align: center; }
+    .capa .topo { font-size: 12pt; text-transform: uppercase; letter-spacing: .04em; }
+    .capa .titulo { margin: auto 0; }
+    .capa h1 { font-size: 22pt; margin: 0 0 .6rem; }
+    .capa .subtitulo { font-size: 13pt; text-align: center; margin: 0; }
+    .capa .equipe { list-style: none; padding: 0; margin: 0 0 3rem; font-size: 12pt; }
+    .capa .rodape { font-size: 12pt; }
+    .capa p { text-align: center; }
+
+    .sumario ol { list-style: none; padding-left: 0; }
+    .sumario ol ol { padding-left: 1.4rem; }
+    .sumario li { margin: .15rem 0; }
+
+    .quebra { break-before: page; }
+    @media screen {
+      .capa { min-height: auto; padding: 3rem 0 4rem; border-bottom: 1px solid var(--rule); gap: 2.5rem; }
+      .capa .titulo { margin: 0; }
+    }
     @media print {
       main { max-width: none; padding: 0; }
-      h2 { break-after: avoid; }
-      tr { break-inside: avoid; }
+      .capa, .sumario { break-after: page; }
     }
   </style>
 </head>
 <body>
 <main>
-  <header>
-    <p>AgendaFácil · Trabalho Final de Teste de Software</p>
-    <h1>Desafio 1 — BDD</h1>
-    <p>Os cenários automatizados descrevem como consultar o catálogo, reservar, consultar e cancelar atendimentos e verificar a disponibilidade. A matriz identifica os requisitos e as regras exercitados. <a href="../matriz.md#cobertura-bdd">Matriz de rastreabilidade</a></p>
-  </header>
 
-  <section>
-    <h2>Método</h2>
-    <p>As features usam Gherkin em português, com Dado, Quando e Então. O Cucumber.js envia HTTP à aplicação em uma porta efêmera e consulta o PostgreSQL <code>agenda_test</code> para conferir o estado persistido. A preparação aplica as migrações e carrega os serviços. A tabela de reservas é limpa antes de cada cenário. O relógio da API fica em 07/12/2026 às 10h no fuso de São Paulo e os dados de clientes são fictícios.</p>
-    <p>O build de verificações executa <code>npm run test:bdd</code> dentro do Docker Compose. A suíte foi rodada duas vezes sobre a base <code>af77bd99d8e620fd4217ef5f64249cb9c214cecf</code>, uma em ordem definida e outra em ordem aleatória com semente 42. <a href="../../evidence/bdd/README.md">Comandos e evidências por cenário</a></p>
-  </section>
+<section class="capa">
+  <p class="topo">Teste de Software · Trabalho Final</p>
+  <div class="titulo">
+    <h1>AgendaFácil</h1>
+    <p class="subtitulo">API REST de agendamento avaliada com BDD, injeção de falhas e testes de desempenho</p>
+  </div>
+  <ul class="equipe">
+    <li>Gabriel Cardoso dos Santos</li>
+    <li>Matheus Fernandes de Oliveira</li>
+    <li>Thyago Marques Correa</li>
+    <li>Víctor Gabriel Cruz Pereira</li>
+  </ul>
+  <div class="rodape">
+    <p>Repositório: <a href="https://github.com/Victorgabrielcruz/AgendaFacil">github.com/Victorgabrielcruz/AgendaFacil</a></p>
+    <p>Dezembro de 2026</p>
+  </div>
+</section>
 
-  <section>
-    <h2>Resultados</h2>
-    <table>
-      <caption>Execuções completas em 07/12/2026</caption>
-      <thead><tr><th scope="col">Execução</th><th scope="col">Cenários aprovados</th><th scope="col">Passos aprovados</th></tr></thead>
-      <tbody>
-        <tr><th scope="row"><a href="../../evidence/bdd/execucao-1.ndjson">Ordem definida</a></th><td>25 de 25</td><td>93 de 93</td></tr>
-        <tr><th scope="row"><a href="../../evidence/bdd/execucao-2.ndjson">Ordem aleatória</a></th><td>25 de 25</td><td>93 de 93</td></tr>
-      </tbody>
-    </table>
-    <ol>
-      <li>Uma reserva válida recebeu <code>201</code> e <code>Location</code>. O detalhe, a listagem e a linha no banco corresponderam à mesma reserva.</li>
-      <li>Uma barba de 10h a 10h45 bloqueou uma tentativa às 10h30 e permitiu um corte às 10h45. O cancelamento preservou o histórico, restaurou a disponibilidade e permitiu reagendar o intervalo.</li>
-      <li>Às 17h30 a consulta ofereceu corte de 30 minutos e a criação terminou às 18h. A barba de 45 minutos ficou fora da grade e a criação foi rejeitada pela regra de expediente.</li>
-      <li>Na corrida entre pedidos de horários parcialmente sobrepostos, houve um <code>201</code>, um <code>409 SLOT_CONFLICT</code> e uma reserva ativa. A verificação aceitou qualquer um dos dois pedidos como vencedor.</li>
-    </ol>
-    <p>A igualdade dos resultados em ordens diferentes confirma a independência dos cenários exercitados. A comparação das respostas HTTP com leituras do banco permitiu verificar confirmação, rejeição e liberação do intervalo. <a href="../../evidence/bdd/README.md#cenários-e-resultados">Saídas e observações das duas execuções</a></p>
-  </section>
+<nav class="sumario" aria-labelledby="titulo-sumario">
+  <h2 id="titulo-sumario">Sumário</h2>
+  <ol>
+    <li><a href="#introducao">1 Introdução</a></li>
+    <li><a href="#sistema">2 O sistema desenvolvido</a>
+      <ol>
+        <li><a href="#requisitos">2.1 Requisitos e regras de negócio</a></li>
+        <li><a href="#interface">2.2 Interface da API</a></li>
+        <li><a href="#arquitetura">2.3 Arquitetura, tecnologias e persistência</a></li>
+        <li><a href="#base-testes">2.4 Testes de apoio e integração contínua</a></li>
+      </ol>
+    </li>
+    <li><a href="#bdd">3 Desafio 1 — BDD</a>
+      <ol>
+        <li><a href="#bdd-metodo">3.1 Método</a></li>
+        <li><a href="#bdd-cenarios">3.2 Cenários implementados</a></li>
+        <li><a href="#bdd-resultados">3.3 Resultados e análise</a></li>
+      </ol>
+    </li>
+    <li><a href="#falhas">4 Desafio 2 — Injeção de falhas</a>
+      <ol>
+        <li><a href="#falhas-mecanismo">4.1 Mecanismo de injeção</a></li>
+        <li><a href="#falhas-cenarios">4.2 Pontos de injeção e comportamento esperado</a></li>
+        <li><a href="#falhas-resultados">4.3 Resultados observados</a></li>
+        <li><a href="#falhas-analise">4.4 Análise e melhorias</a></li>
+      </ol>
+    </li>
+    <li><a href="#desempenho">5 Desafio 3 — Teste de desempenho</a>
+      <ol>
+        <li><a href="#desempenho-metodo">5.1 Método</a></li>
+        <li><a href="#desempenho-resultados">5.2 Resultados</a></li>
+        <li><a href="#desempenho-comparacao">5.3 Comparação entre 10 e 30 usuários</a></li>
+        <li><a href="#desempenho-anomalia">5.4 Ocorrência na rodada cancel-B1</a></li>
+        <li><a href="#desempenho-melhorias">5.5 Limitações e melhorias</a></li>
+      </ol>
+    </li>
+    <li><a href="#reproducao">6 Reprodutibilidade</a></li>
+    <li><a href="#conclusao">7 Conclusão</a></li>
+    <li><a href="#apendice-a">Apêndice A — Entregáveis e localização no repositório</a></li>
+    <li><a href="#apendice-b">Apêndice B — Divisão do trabalho</a></li>
+  </ol>
+</nav>
 
-  <footer>
-    <p><a href="../relatorio.md">Seção da API e persistência</a> · <a href="../roteiro.md">Roteiro de demonstração</a></p>
-  </footer>
+<section id="introducao">
+  <h2>1 Introdução</h2>
+  <p>Este relatório apresenta o AgendaFácil, uma API REST de agendamento de serviços desenvolvida para uma barbearia fictícia, e os testes realizados sobre ela. O enunciado organiza o trabalho em três desafios: especificar e automatizar cenários com BDD (<i>Behavior-Driven Development</i>), injetar falhas de forma controlada e medir o desempenho da aplicação com 10 e 30 usuários simultâneos.</p>
+  <p>A equipe implementou os cinco requisitos funcionais do catálogo (RF01 a RF05) e adotou as sete regras de negócio sugeridas (RN01 a RN07), complementadas por regras de expediente. Com o escopo completo, os três desafios puderam exercitar todas as operações da API, e não apenas um endpoint isolado.</p>
+  <p>Os números deste relatório foram retirados das evidências versionadas no repositório. Cada seção indica o commit sobre o qual o teste foi executado e aponta para os arquivos de origem. A seção 2 descreve o sistema. As seções 3, 4 e 5 tratam dos três desafios. A seção 6 trata da reprodução em outra máquina e a seção 7 reúne aprendizados, limitações e melhorias.</p>
+</section>
+
+<section id="sistema" class="quebra">
+  <h2>2 O sistema desenvolvido</h2>
+
+  <h3 id="requisitos">2.1 Requisitos e regras de negócio</h3>
+  <table>
+    <caption>Tabela 1 — Requisitos funcionais implementados</caption>
+    <thead><tr><th scope="col">Requisito</th><th scope="col">Funcionalidade no AgendaFácil</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RF01</th><td>Consulta do catálogo com nome, descrição, preço em centavos (BRL) e duração em minutos.</td></tr>
+      <tr><th scope="row">RF02</th><td>Criação de agendamento com nome e telefone do cliente, serviço e horário de início.</td></tr>
+      <tr><th scope="row">RF03</th><td>Consulta dos agendamentos em lista paginada, com filtro por data, ou por identificador (UUID).</td></tr>
+      <tr><th scope="row">RF04</th><td>Cancelamento de um agendamento, preservando o registro no histórico.</td></tr>
+      <tr><th scope="row">RF05</th><td>Consulta dos horários livres de um dia para um serviço e bloqueio de agendamentos sobrepostos.</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>Tabela 2 — Regras de negócio e como foram aplicadas</caption>
+    <thead><tr><th scope="col">Regra</th><th scope="col">Aplicação</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RN01</th><td>Nome não vazio e telefone em formato internacional, iniciado por <code>+</code>, são obrigatórios.</td></tr>
+      <tr><th scope="row">RN02</th><td>Só é possível agendar serviços que existem no catálogo. Um serviço ausente retorna <code>404 SERVICE_NOT_FOUND</code>.</td></tr>
+      <tr><th scope="row">RN03</th><td>O início precisa ser posterior ao instante atual. O próprio instante atual é recusado.</td></tr>
+      <tr><th scope="row">RN04</th><td>Dois agendamentos ativos não podem se sobrepor, considerando a duração do serviço. A sobreposição retorna <code>409 SLOT_CONFLICT</code>.</td></tr>
+      <tr><th scope="row">RN05</th><td>Só é possível cancelar um agendamento existente, ainda confirmado e que não começou.</td></tr>
+      <tr><th scope="row">RN06</th><td>O cancelamento libera o intervalo para uma nova reserva.</td></tr>
+      <tr><th scope="row">RN07</th><td>A API responde <code>201</code> somente depois das validações e do commit da transação.</td></tr>
+    </tbody>
+  </table>
+
+  <p>A equipe definiu regras complementares, como o enunciado permite. A barbearia atende de segunda a sábado, das 9h às 18h, no fuso <code>America/Sao_Paulo</code>. Os inícios seguem uma grade de 15 minutos e o atendimento pode terminar exatamente às 18h. Cada reserva ocupa o intervalo semiaberto [início, fim): uma barba de 10h às 10h45 bloqueia um início às 10h30, mas permite outro às 10h45. O catálogo inicial tem corte (30 min, R$ 40,00), barba (45 min, R$ 50,00) e combo (60 min, R$ 75,00). As durações diferentes permitem testar conflitos que uma comparação apenas pelo horário de início não detectaria.</p>
+
+  <h3 id="interface">2.2 Interface da API</h3>
+  <p>As seis operações seguem os endpoints sugeridos pelo enunciado. O contrato está descrito em OpenAPI 3.0.3 e pode ser exercitado pelo Swagger UI servido pela própria aplicação em <code>/docs/</code>.</p>
+  <table>
+    <caption>Tabela 3 — Operações da API</caption>
+    <thead><tr><th scope="col">Método e rota</th><th scope="col">Operação</th><th scope="col">Requisitos</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET /services</code></td><td>Lista o catálogo.</td><td>RF01</td></tr>
+      <tr><td><code>POST /appointments</code></td><td>Confirma uma reserva e retorna <code>201</code> com o cabeçalho <code>Location</code>.</td><td>RF02, RF05</td></tr>
+      <tr><td><code>GET /appointments</code></td><td>Lista reservas por início e UUID. Aceita <code>date</code>, <code>limit</code> e <code>offset</code>.</td><td>RF03</td></tr>
+      <tr><td><code>GET /appointments/{id}</code></td><td>Retorna uma reserva e seu estado atual.</td><td>RF03</td></tr>
+      <tr><td><code>PATCH /appointments/{id}/cancel</code></td><td>Cancela uma reserva confirmada antes de seu início.</td><td>RF04</td></tr>
+      <tr><td><code>GET /appointments/availability</code></td><td>Recebe <code>date</code> e <code>serviceId</code> e retorna os inícios livres.</td><td>RF05</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">Fonte: <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/docs/openapi.json">docs/openapi.json</a>.</p>
+
+  <h3 id="arquitetura">2.3 Arquitetura, tecnologias e persistência</h3>
+  <p>A API é um monólito modular no padrão MVC. As rotas do Express encaminham a requisição ao controller, que interpreta a entrada e chama o serviço de aplicação. O serviço aplica as regras e usa repositórios com SQL explícito sobre o PostgreSQL. Há dois módulos de negócio, <code>services</code> e <code>appointments</code>. As migrações e o seed são versionados, o que permite recriar o banco do zero em qualquer ambiente.</p>
+  <table>
+    <caption>Tabela 4 — Tecnologias e versões utilizadas</caption>
+    <thead><tr><th scope="col">Camada</th><th scope="col">Tecnologia</th></tr></thead>
+    <tbody>
+      <tr><td>Backend</td><td>Node.js 24.19.0, TypeScript 5.9.3 e Express 5.3.0</td></tr>
+      <tr><td>Persistência</td><td>PostgreSQL 17.12, com o driver <code>pg</code> 8.23.1</td></tr>
+      <tr><td>Testes automatizados</td><td>Jest 30.5.2</td></tr>
+      <tr><td>BDD</td><td>Cucumber.js 12.9.0, com Gherkin em português</td></tr>
+      <tr><td>Injeção de falhas</td><td>Jest, com substituição da dependência de transação da API</td></tr>
+      <tr><td>Desempenho</td><td>k6 2.0.0</td></tr>
+      <tr><td>Documentação</td><td>OpenAPI 3.0.3 e Swagger UI 5.36.0</td></tr>
+      <tr><td>Ambiente</td><td>Docker Compose, com perfis separados para desenvolvimento, testes e desempenho</td></tr>
+    </tbody>
+  </table>
+  <p>A regra RN04 é garantida em duas camadas. O serviço faz uma pré-checagem de conflito dentro da transação e o banco tem uma restrição de exclusão GiST que impede a interseção de intervalos entre reservas confirmadas. Assim, duas requisições simultâneas não conseguem gravar reservas sobrepostas mesmo quando as duas passam pela pré-checagem ao mesmo tempo. No cancelamento, a transação bloqueia a linha, verifica o estado e o relógio e atualiza <code>status</code> e <code>cancelled_at</code> juntos. O registro cancelado permanece nas consultas e deixa de bloquear o intervalo. [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/docs/arquitetura.md">Arquitetura</a>] [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/db/migrations/001_create_agenda.sql">Migração</a>]</p>
+
+  <h3 id="base-testes">2.4 Testes de apoio e integração contínua</h3>
+  <p>Além dos três desafios, a API tem 44 testes unitários das regras, com relógio controlado, e 47 testes de integração que chamam os endpoints por HTTP e conferem o estado em um PostgreSQL isolado. Um smoke percorre as seis operações na API em execução e um script valida o contrato OpenAPI.</p>
+  <p>O workflow do GitHub Actions roda, a cada pull request e a cada push na <code>main</code>, o build, os testes unitários e de integração, o BDD, a injeção de falhas, a validação do OpenAPI, o smoke HTTP e um smoke do k6. A execução sobre o commit <code>95a6846</code>, o mais recente da <code>main</code> na data deste relatório, terminou com sucesso. [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/.github/workflows/ci.yml">Workflow</a>] [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/docs/matriz.md">Matriz de requisitos e testes</a>]</p>
+</section>
+
+<section id="bdd" class="quebra">
+  <h2>3 Desafio 1 — BDD</h2>
+
+  <h3 id="bdd-metodo">3.1 Método</h3>
+  <p>Os cenários foram escritos em Gherkin em português, com Dado, Quando e Então, e automatizados com Cucumber.js. Cada execução sobe a API em uma porta efêmera, envia requisições HTTP reais e consulta o banco <code>agenda_test</code> para conferir o que foi gravado. Antes de cada cenário a tabela de agendamentos é limpa, de modo que um cenário não depende do resultado de outro. O relógio da API fica fixo em 07/12/2026 às 10h, no fuso de São Paulo, para que regras como "horário no passado" tenham resultado previsível. Os clientes são fictícios.</p>
+  <p>As tags <code>@B01</code> a <code>@B10</code> agrupam os cenários e as tags <code>@RF</code> e <code>@RN</code> indicam os requisitos e as regras exercitados. A matriz de rastreabilidade liga cada grupo à feature e à evidência. [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/test/bdd">Código BDD</a>] [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/docs/matriz.md#cobertura-bdd">Matriz BDD</a>]</p>
+
+  <h3 id="bdd-cenarios">3.2 Cenários implementados</h3>
+  <p>O enunciado pede ao menos três cenários, com pelo menos um de sucesso, um de falha e um envolvendo regra de negócio. A suíte tem 25 cenários, distribuídos conforme a Tabela 5.</p>
+  <table>
+    <caption>Tabela 5 — Grupos de cenários BDD</caption>
+    <thead><tr><th scope="col">Grupo</th><th scope="col">Comportamento</th><th scope="col">Tipo</th><th scope="col">Requisitos e regras</th><th scope="col" class="n">Cenários</th></tr></thead>
+    <tbody>
+      <tr><td>M01</td><td>Reserva em agenda isolada (infraestrutura da suíte)</td><td>Sucesso</td><td>RF02, RF05</td><td class="n">2</td></tr>
+      <tr><td>B01</td><td>Catálogo com preço e duração</td><td>Sucesso</td><td>RF01</td><td class="n">1</td></tr>
+      <tr><td>B02</td><td>Criação e consulta em lista e por UUID</td><td>Sucesso</td><td>RF02, RF03, RN07</td><td class="n">1</td></tr>
+      <tr><td>B03</td><td>Sobreposição parcial rejeitada</td><td>Falha e regra</td><td>RF02, RF05, RN04</td><td class="n">1</td></tr>
+      <tr><td>B04</td><td>Reservas adjacentes aceitas</td><td>Sucesso e regra</td><td>RF02, RF05, RN04</td><td class="n">1</td></tr>
+      <tr><td>B05</td><td>Validação de nome, telefone, serviço, data e grade</td><td>Falha e regra</td><td>RF02, RN01, RN02, RN03, RN07</td><td class="n">7</td></tr>
+      <tr><td>B06</td><td>Cancelamento, histórico e novo agendamento no mesmo intervalo</td><td>Sucesso e regra</td><td>RF04, RF05, RN06</td><td class="n">1</td></tr>
+      <tr><td>B07</td><td>Domingo e limite das 18h</td><td>Falha e regra</td><td>RF02, RF05, RN03, RN07</td><td class="n">2</td></tr>
+      <tr><td>B08</td><td>Erros de consulta e disponibilidade</td><td>Falha</td><td>RF03, RF05</td><td class="n">4</td></tr>
+      <tr><td>B09</td><td>Cancelamento ausente, inválido, repetido e no início</td><td>Falha e regra</td><td>RF04, RN05</td><td class="n">4</td></tr>
+      <tr><td>B10</td><td>Disputa simultânea entre dois pedidos</td><td>Regra</td><td>RF02, RF05, RN04, RN07</td><td class="n">1</td></tr>
+      <tr><th scope="row" colspan="4">Total</th><td class="n"><b>25</b></td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">Fonte: <a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/test/bdd/features">test/bdd/features</a> e <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/bdd/README.md#cenários-e-resultados">evidence/bdd/README.md</a>.</p>
+
+  <p>Os três exemplos a seguir correspondem aos cenários sugeridos no enunciado: sucesso, horário ocupado e cancelamento com liberação do horário.</p>
+
+  <pre class="gherkin"><b>Cenário:</b> Confirmar uma reserva consultável na lista e pelo UUID
+  <b>Dado</b> que a agenda de "2026-12-08" está vazia
+  <b>Quando</b> agendo "barba" às "2026-12-08T10:00:00-03:00" para "Cliente Fictício Consulta"
+  <b>Então</b> recebo HTTP 201 e o endereço da reserva confirmada
+  <b>E</b> encontro a mesma reserva no detalhe e na página de "2026-12-08"
+  <b>E</b> o banco contém a mesma reserva de "2026-12-08T10:00:00-03:00" a "2026-12-08T10:45:00-03:00"</pre>
+
+  <pre class="gherkin"><b>Cenário:</b> Rejeitar uma reserva que se sobrepõe parcialmente a outra
+  <b>Dado</b> que confirmei "barba" às "2026-12-08T10:00:00-03:00" para "Cliente Fictício Barba"
+  <b>Quando</b> agendo "corte" às "2026-12-08T10:30:00-03:00" para "Cliente Fictício Conflito"
+  <b>Então</b> recebo HTTP 409 com o erro "SLOT_CONFLICT"
+  <b>E</b> somente a reserva original permanece confirmada</pre>
+
+  <pre class="gherkin"><b>Cenário:</b> Cancelar a reserva e voltar a agendar o mesmo intervalo
+  <b>Dado</b> que confirmei "barba" às "2026-12-08T10:00:00-03:00" para "Cliente Fictício Original"
+  <b>Quando</b> consulto a disponibilidade de "barba" em "2026-12-08"
+  <b>Então</b> a grade "não inclui" o horário "2026-12-08T10:00:00-03:00"
+  <b>Quando</b> cancelo a reserva original
+  <b>Então</b> recebo HTTP 200 e o registro cancelado fica no histórico
+  <b>Quando</b> consulto a disponibilidade de "barba" em "2026-12-08"
+  <b>Então</b> a grade "inclui" o horário "2026-12-08T10:00:00-03:00"
+  <b>Quando</b> agendo "barba" às "2026-12-08T10:00:00-03:00" para "Cliente Fictício Reagendamento"
+  <b>Então</b> uma nova reserva é confirmada com HTTP 201 no intervalo liberado</pre>
+
+  <h3 id="bdd-resultados">3.3 Resultados e análise</h3>
+  <p>A suíte completa foi executada em 08/12/2026, sobre o commit <code>37b429f</code>, duas vezes: uma na ordem definida pelos arquivos e outra em ordem aleatória, com semente 42. As saídas originais do Cucumber estão no formato <i>Cucumber Messages</i>.</p>
+  <table>
+    <caption>Tabela 6 — Execuções BDD registradas</caption>
+    <thead><tr><th scope="col">Execução</th><th scope="col" class="n">Cenários aprovados</th><th scope="col" class="n">Passos aprovados</th></tr></thead>
+    <tbody>
+      <tr><td>M02 · Catálogo e reserva consultável</td><td class="n">2/2</td><td class="n">8/8</td></tr>
+      <tr><td>M03 · Conflito, adjacência e cancelamento</td><td class="n">3/3</td><td class="n">17/17</td></tr>
+      <tr><td>M04 · Validações, expediente e concorrência</td><td class="n">18/18</td><td class="n">76/76</td></tr>
+      <tr><td>Suíte completa 1 · Ordem definida</td><td class="n">25/25</td><td class="n">111/111</td></tr>
+      <tr><td>Suíte completa 2 · Ordem aleatória (semente 42)</td><td class="n">25/25</td><td class="n">111/111</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">Fonte: <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/bdd/README.md">evidence/bdd</a> (arquivos <code>execucao-1.ndjson</code> e <code>execucao-2.ndjson</code>).</p>
+  <ul>
+    <li>Uma reserva válida recebeu <code>201</code> e <code>Location</code>. O detalhe, a listagem e a linha no banco corresponderam à mesma reserva.</li>
+    <li>Uma barba de 10h às 10h45 bloqueou um corte às 10h30 e permitiu outro às 10h45. O cancelamento preservou o histórico, devolveu o horário à grade e permitiu reagendar o mesmo intervalo.</li>
+    <li>Às 17h30 a grade ofereceu o corte de 30 minutos, que terminou às 18h, e recusou a barba de 45 minutos com <code>422 OUTSIDE_BUSINESS_HOURS</code>.</li>
+    <li>Na disputa entre dois pedidos simultâneos com intervalos sobrepostos, houve um <code>201</code>, um <code>409 SLOT_CONFLICT</code> e uma única reserva ativa no banco. O teste aceita qualquer um dos dois pedidos como vencedor.</li>
+    <li>Nos 15 cenários de erro dos grupos B05, B08 e B09, a resposta trouxe o código HTTP e o código de erro esperados. Nos cenários que conferem o banco depois do erro, nenhuma gravação indevida foi encontrada.</li>
+  </ul>
+  <p>A mesma aprovação nas duas ordens indica que os cenários não dependem uns dos outros. Conferir o banco, além da resposta HTTP, mostrou que a API não apenas responde corretamente, mas também grava, recusa e libera os intervalos como as regras exigem. O cenário de concorrência mostrou que, com dois pedidos simultâneos, apenas um é confirmado.</p>
+</section>
+
+<section id="falhas" class="quebra">
+  <h2>4 Desafio 2 — Injeção de falhas</h2>
+  <p>A funcionalidade escolhida foi a transação de escrita da agenda, usada na criação (RF02) e no cancelamento (RF04). É nela que uma falha pode deixar a agenda inconsistente: uma reserva gravada pela metade, um horário ocupado sem reserva ou um cancelamento que libera o horário sem registrar o estado.</p>
+
+  <h3 id="falhas-mecanismo">4.1 Mecanismo de injeção</h3>
+  <p>A API recebe a função <code>runInTransaction</code> como dependência. Nos testes, essa função é substituída por um envoltório da transação real, que expõe dois ganchos: <code>beforeQuery</code>, executado antes de cada comando SQL, e <code>afterWork</code>, executado depois do trabalho da operação, ainda dentro da transação e antes do COMMIT. O fluxo HTTP, as regras e o SQL são os mesmos usados em produção.</p>
+  <p>Para conferir a consistência, o teste mantém uma segunda conexão com o PostgreSQL, com PID diferente do usado pela transação. Essa conexão lê o banco antes da falha, durante a falha e depois da resposta HTTP, como faria outro cliente. O relógio fica fixo e todos os casos usam uma barba de 10h às 10h45 em 08/12/2026. [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/test/support/fault-harness.cjs">Harness de falhas</a>] [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/test/fault">Testes</a>]</p>
+
+  <h3 id="falhas-cenarios">4.2 Pontos de injeção e comportamento esperado</h3>
+  <table>
+    <caption>Tabela 7 — Cenários de injeção de falhas</caption>
+    <thead><tr><th scope="col">Caso</th><th scope="col">Funcionalidade e ponto</th><th scope="col">Falha introduzida</th><th scope="col">Comportamento esperado</th></tr></thead>
+    <tbody>
+      <tr><td>F01</td><td>RF02 · Criação, depois do INSERT e antes do COMMIT</td><td>Erro SQL (divisão por zero) na mesma transação</td><td>Responder <code>500</code> com mensagem genérica, desfazer o INSERT e manter o horário livre (RN07).</td></tr>
+      <tr><td>F02</td><td>RF02 e RF05 · Criação, na pré-checagem de conflito</td><td>Atraso de 1 s, acima do limite de 250 ms</td><td>Interromper a espera no limite, responder <code>503</code> para o cliente tentar de novo e não gravar a reserva, nem depois da resposta (RN07).</td></tr>
+      <tr><td>F03</td><td>RF04 · Cancelamento, depois do UPDATE e antes do COMMIT</td><td>Erro SQL (divisão por zero) na mesma transação</td><td>Responder <code>500</code>, manter a reserva <code>CONFIRMED</code> com <code>cancelledAt</code> nulo e continuar recusando outro pedido no horário com <code>409</code> (RN04, RN06).</td></tr>
+    </tbody>
+  </table>
+  <p>Um quarto teste, sem falha, serve de referência: um POST válido pela mesma transação instrumentada deve retornar <code>201</code>, gravar a reserva e retirar o horário da grade. Ele mostra que o envoltório, por si só, não altera o comportamento da API.</p>
+
+  <h3 id="falhas-resultados">4.3 Resultados observados</h3>
+  <p>A suíte foi executada em 07/12/2026, sobre o commit <code>af77bd9</code>, com Node.js 24.19.0, Jest 30.5.2 e PostgreSQL 17.12. As quatro suítes e os quatro testes foram aprovados. Desde então, os mesmos testes rodam em cada execução da CI.</p>
+  <table>
+    <caption>Tabela 8 — Respostas da API e estado persistido</caption>
+    <thead><tr><th scope="col">Caso</th><th scope="col">Antes da falha</th><th scope="col">Resposta HTTP</th><th scope="col">Estado lido pela conexão independente</th></tr></thead>
+    <tbody>
+      <tr><td>Referência</td><td>Agenda vazia e horário livre.</td><td><code>201</code> com <code>Location</code></td><td>Uma reserva <code>CONFIRMED</code> e horário fora da grade.</td></tr>
+      <tr><td>F01</td><td>A transação já via a reserva gravada. A conexão independente via zero linhas.</td><td><code>500 INTERNAL_ERROR</code> (SQLSTATE <code>22012</code>)</td><td>Zero reservas depois do rollback e horário livre.</td></tr>
+      <tr><td>F02</td><td>Agenda vazia. A pré-checagem recebeu um atraso de 1 s sob limite de 250 ms.</td><td><code>503 CONFLICT_CHECK_TIMEOUT</code> em 269 ms (SQLSTATE <code>57014</code>, consulta cancelada em 251 ms)</td><td>Zero tentativas de INSERT. Zero linhas na leitura imediata e 1.203 ms depois. Horário livre.</td></tr>
+      <tr><td>F03</td><td>A transação já via a reserva <code>CANCELLED</code>. A conexão independente via <code>CONFIRMED</code>.</td><td><code>500 INTERNAL_ERROR</code> (SQLSTATE <code>22012</code>)</td><td>Reserva <code>CONFIRMED</code> com <code>cancelledAt</code> nulo. Horário ocupado e novo POST recusado com <code>409 SLOT_CONFLICT</code>.</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">Fonte: <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/fault/README.md">evidence/fault/README.md</a> e <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/fault/resultados.json">resultados.json</a>.</p>
+  <p>Os três casos tiveram o comportamento esperado. Em F01 e F03, a falha ocorreu depois que a escrita já havia sido executada dentro da transação, o que comprova que o rollback desfaz o INSERT e o UPDATE, e não apenas que a escrita deixou de acontecer. Em F02, a consulta foi cancelada antes de qualquer tentativa de escrita, e as duas leituras posteriores confirmaram que nenhuma reserva tardia apareceu depois da resposta.</p>
+
+  <h3 id="falhas-analise">4.4 Análise e melhorias</h3>
+  <p>A aplicação respondeu de forma adequada às três situações. O cliente recebeu um código que indica erro do servidor (<code>500</code>) ou indisponibilidade temporária (<code>503</code>), sem detalhes internos, e a agenda permaneceu consistente: nenhuma reserva parcial, nenhum horário liberado sem cancelamento registrado e nenhuma reserva dupla. As regras RN04, RN06 e RN07 continuaram valendo sob falha porque a confirmação depende do COMMIT e a restrição do banco protege os intervalos.</p>
+  <ol>
+    <li><b>Registrar no servidor a etapa e o SQLSTATE.</b> Os casos F01 e F03 retornaram o mesmo <code>500</code> genérico. Um log com a etapa da transação, o SQLSTATE e um identificador da requisição permitiria distinguir as causas sem expor detalhes ao cliente.</li>
+    <li><b>Medir a pré-checagem.</b> Registrar a latência dessa consulta e contar os <code>57014</code> por operação ajudaria a identificar contenção antes de ajustar o limite de 250 ms.</li>
+    <li><b>Manter a leitura por conexão independente como teste de regressão.</b> Ela verifica a combinação entre estado da reserva, grade de horários e tentativa posterior, algo que a resposta HTTP sozinha não mostra.</li>
+  </ol>
+</section>
+
+<section id="desempenho" class="quebra">
+  <h2>5 Desafio 3 — Teste de desempenho</h2>
+
+  <h3 id="desempenho-metodo">5.1 Método</h3>
+  <p>O enunciado pede pelo menos um endpoint e dois experimentos, A com 10 usuários virtuais e B com 30, de 1 minuto cada. A equipe aplicou os dois experimentos às seis operações da API, com três repetições de cada condição, totalizando 36 rodadas. Cada rodada teve 10 s de aquecimento, registrados em arquivos separados, e 60 s de medição. O executor <code>constant-vus</code> do k6 manteve o número de usuários fixo, com pausa de 0,5 s depois de cada chamada.</p>
+  <p>A API e um banco <code>agenda_perf</code> isolado rodaram no perfil <code>perf</code> do Docker Compose. Antes de cada fase o banco foi restaurado com as mesmas fixtures e conferido por checksum, para que as rodadas fossem comparáveis. A listagem usou uma data com 14 reservas, o detalhe alternou entre 14 UUIDs e a disponibilidade usou uma data com reservas sobrepostas e canceladas. A criação teve 4.000 horários livres e o cancelamento, 4.000 reservas confirmadas, de modo que cada chamada de escrita tivesse um alvo válido.</p>
+  <p>Cada chamada verificou o código HTTP e o conteúdo da resposta. A taxa de erros conta status incorreto, falha de transporte e conteúdo inválido. O tempo médio e o p95 vêm de <code>http_req_duration</code> e o RPS, de <code>http_reqs</code>. Cada valor apresentado a seguir é a mediana das três repetições da condição. [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/docs/desempenho.md">Protocolo</a>] [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/perf/scenarios/agenda.js">Script k6</a>] [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/perf">Runner e consolidador</a>]</p>
+  <p>A coleta oficial foi executada em 08/12/2026, no computador de Víctor (Windows, build 10.0.26300), sobre o commit <code>ce5bc42</code>.</p>
+
+  <h3 id="desempenho-resultados">5.2 Resultados</h3>
+  <p>As 36 rodadas registraram <b>86.035 requisições medidas, sem nenhum erro</b>.</p>
+  <table>
+    <caption>Tabela 9 — Medianas por operação nos experimentos A (10 usuários) e B (30 usuários)</caption>
+    <thead>
+      <tr><th scope="col">Operação</th><th scope="col" class="n">Média A</th><th scope="col" class="n">Média B</th><th scope="col" class="n">p95 A</th><th scope="col" class="n">p95 B</th><th scope="col" class="n">RPS A</th><th scope="col" class="n">RPS B</th><th scope="col" class="n">Erros A / B</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Catálogo</td><td class="n">2,46 ms</td><td class="n">2,56 ms</td><td class="n">3,70 ms</td><td class="n">5,25 ms</td><td class="n">19,87</td><td class="n">59,63</td><td class="n">0% / 0%</td></tr>
+      <tr><td>Listagem</td><td class="n">2,59 ms</td><td class="n">2,72 ms</td><td class="n">4,29 ms</td><td class="n">5,75 ms</td><td class="n">19,87</td><td class="n">59,61</td><td class="n">0% / 0%</td></tr>
+      <tr><td>Consulta por UUID</td><td class="n">2,55 ms</td><td class="n">2,58 ms</td><td class="n">4,02 ms</td><td class="n">4,97 ms</td><td class="n">19,87</td><td class="n">59,63</td><td class="n">0% / 0%</td></tr>
+      <tr><td>Disponibilidade</td><td class="n">3,28 ms</td><td class="n">3,36 ms</td><td class="n">5,04 ms</td><td class="n">6,69 ms</td><td class="n">19,84</td><td class="n">59,52</td><td class="n">0% / 0%</td></tr>
+      <tr><td>Criação</td><td class="n">9,61 ms</td><td class="n">8,41 ms</td><td class="n">11,75 ms</td><td class="n">13,95 ms</td><td class="n">19,60</td><td class="n">58,91</td><td class="n">0% / 0%</td></tr>
+      <tr><td>Cancelamento</td><td class="n">6,29 ms</td><td class="n">5,98 ms</td><td class="n">8,65 ms</td><td class="n">9,43 ms</td><td class="n">19,73</td><td class="n">59,33</td><td class="n">0% / 0%</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">Fonte: <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/performance/official-victor-20261208-181413/comparacao.md">comparacao.md</a>. Os valores de cada rodada estão em <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/performance/official-victor-20261208-181413/rodadas.csv">rodadas.csv</a>.</p>
+
+  <figure>
+    <figcaption>Figura 1 — p95 por operação com 10 e 30 usuários (mediana de três rodadas)</figcaption>
+    <svg viewBox="0 0 640 350" role="img" aria-label="Gráfico de barras do p95 por operação: com 10 e com 30 usuários; a criação tem o maior p95 (11,75 e 13,95 ms) e o catálogo o menor (3,70 e 5,25 ms)." font-family="Arial, sans-serif" font-size="11"><rect x="150" y="10" width="11" height="11" rx="2" fill="var(--series-a)"/><text x="166" y="19.5" fill="#1a1a1a">A · 10 usuários</text><rect x="280" y="10" width="11" height="11" rx="2" fill="var(--series-b)"/><text x="296" y="19.5" fill="#1a1a1a">B · 30 usuários</text><line x1="150.0" x2="150.0" y1="34" y2="308" stroke="#dddddd" stroke-width="1"/><text x="150.0" y="323" text-anchor="middle" fill="#555">0</text><line x1="257.5" x2="257.5" y1="34" y2="308" stroke="#dddddd" stroke-width="1"/><text x="257.5" y="323" text-anchor="middle" fill="#555">4</text><line x1="365.0" x2="365.0" y1="34" y2="308" stroke="#dddddd" stroke-width="1"/><text x="365.0" y="323" text-anchor="middle" fill="#555">8</text><line x1="472.5" x2="472.5" y1="34" y2="308" stroke="#dddddd" stroke-width="1"/><text x="472.5" y="323" text-anchor="middle" fill="#555">12</text><line x1="580.0" x2="580.0" y1="34" y2="308" stroke="#dddddd" stroke-width="1"/><text x="580.0" y="323" text-anchor="middle" fill="#555">16</text><text x="365" y="338" text-anchor="middle" fill="#555">p95 (ms)</text><text x="140" y="60" text-anchor="end" fill="#1a1a1a">Catálogo</text><path d="M150 40H245.4Q249.4 40 249.4 44V51Q249.4 55 245.4 55H150Z" fill="var(--series-a)"/><text x="254.4" y="51.5" fill="#1a1a1a">3,70</text><path d="M150 57H287.1Q291.1 57 291.1 61V68Q291.1 72 287.1 72H150Z" fill="var(--series-b)"/><text x="296.1" y="68.5" fill="#1a1a1a">5,25</text><text x="140" y="106" text-anchor="end" fill="#1a1a1a">Listagem</text><path d="M150 86H261.3Q265.3 86 265.3 90V97Q265.3 101 261.3 101H150Z" fill="var(--series-a)"/><text x="270.3" y="97.5" fill="#1a1a1a">4,29</text><path d="M150 103H300.5Q304.5 103 304.5 107V114Q304.5 118 300.5 118H150Z" fill="var(--series-b)"/><text x="309.5" y="114.5" fill="#1a1a1a">5,75</text><text x="140" y="152" text-anchor="end" fill="#1a1a1a">Consulta por UUID</text><path d="M150 132H254.0Q258.0 132 258.0 136V143Q258.0 147 254.0 147H150Z" fill="var(--series-a)"/><text x="263.0" y="143.5" fill="#1a1a1a">4,02</text><path d="M150 149H279.6Q283.6 149 283.6 153V160Q283.6 164 279.6 164H150Z" fill="var(--series-b)"/><text x="288.6" y="160.5" fill="#1a1a1a">4,97</text><text x="140" y="198" text-anchor="end" fill="#1a1a1a">Disponibilidade</text><path d="M150 178H281.4Q285.4 178 285.4 182V189Q285.4 193 281.4 193H150Z" fill="var(--series-a)"/><text x="290.4" y="189.5" fill="#1a1a1a">5,04</text><path d="M150 195H325.8Q329.8 195 329.8 199V206Q329.8 210 325.8 210H150Z" fill="var(--series-b)"/><text x="334.8" y="206.5" fill="#1a1a1a">6,69</text><text x="140" y="244" text-anchor="end" fill="#1a1a1a">Criação</text><path d="M150 224H461.8Q465.8 224 465.8 228V235Q465.8 239 461.8 239H150Z" fill="var(--series-a)"/><text x="470.8" y="235.5" fill="#1a1a1a">11,75</text><path d="M150 241H520.9Q524.9 241 524.9 245V252Q524.9 256 520.9 256H150Z" fill="var(--series-b)"/><text x="529.9" y="252.5" fill="#1a1a1a">13,95</text><text x="140" y="290" text-anchor="end" fill="#1a1a1a">Cancelamento</text><path d="M150 270H378.5Q382.5 270 382.5 274V281Q382.5 285 378.5 285H150Z" fill="var(--series-a)"/><text x="387.5" y="281.5" fill="#1a1a1a">8,65</text><path d="M150 287H399.4Q403.4 287 403.4 291V298Q403.4 302 399.4 302H150Z" fill="var(--series-b)"/><text x="408.4" y="298.5" fill="#1a1a1a">9,43</text><line x1="150" x2="150" y1="34" y2="308" stroke="#888" stroke-width="1"/></svg>
+    <p class="fonte" style="margin-top:.3rem">Fonte: Tabela 9.</p>
+  </figure>
+
+  <h3 id="desempenho-comparacao">5.3 Comparação entre 10 e 30 usuários</h3>
+  <table>
+    <caption>Tabela 10 — Variação de B em relação a A</caption>
+    <thead><tr><th scope="col">Operação</th><th scope="col" class="n">Média</th><th scope="col" class="n">p95</th><th scope="col" class="n">p95 (ms)</th><th scope="col" class="n">RPS</th></tr></thead>
+    <tbody>
+      <tr><td>Catálogo</td><td class="n">+4,3%</td><td class="n">+41,9%</td><td class="n">+1,55</td><td class="n">+200,1%</td></tr>
+      <tr><td>Listagem</td><td class="n">+5,3%</td><td class="n">+34,1%</td><td class="n">+1,46</td><td class="n">+200,0%</td></tr>
+      <tr><td>Consulta por UUID</td><td class="n">+1,3%</td><td class="n">+23,4%</td><td class="n">+0,94</td><td class="n">+200,1%</td></tr>
+      <tr><td>Disponibilidade</td><td class="n">+2,4%</td><td class="n">+32,7%</td><td class="n">+1,65</td><td class="n">+200,0%</td></tr>
+      <tr><td>Criação</td><td class="n">−12,5%</td><td class="n">+18,8%</td><td class="n">+2,20</td><td class="n">+200,6%</td></tr>
+      <tr><td>Cancelamento</td><td class="n">−4,9%</td><td class="n">+9,0%</td><td class="n">+0,77</td><td class="n">+200,8%</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>Taxa de erros:</b> ficou em 0% nas seis operações, com 10 e com 30 usuários.</li>
+    <li><b>Tempo médio:</b> variou pouco nas leituras, com aumento entre 1,3% e 5,3%. Na criação e no cancelamento, caiu 12,5% e 4,9%. A coleta não permite apontar a causa dessa queda.</li>
+    <li><b>p95:</b> subiu nas seis operações, de 9,0% no cancelamento a 41,9% no catálogo. Em valores absolutos, o maior aumento foi de 2,20 ms, na criação, que também teve o maior p95 em B, 13,95 ms.</li>
+    <li><b>Vazão:</b> triplicou com os usuários. Com a pausa de 0,5 s, o máximo teórico é de 20 RPS em A e 60 RPS em B, e as medianas ficaram entre 98% e 99% desse valor.</li>
+  </ul>
+  <p>A aplicação não apresentou limitação perceptível até 30 usuários. O aumento do p95 indica maior variação no tempo de resposta, que ainda ficou abaixo de 14 ms em todas as operações. A criação é a operação mais lenta porque executa uma transação com pré-checagem de conflito e gravação. Na criação em B, 58,91 RPS com média de 8,41 ms equivalem a cerca de 0,5 requisição em andamento por vez. Por isso, o experimento compara as duas cargas pedidas, mas não alcança a capacidade máxima da API.</p>
+
+  <h3 id="desempenho-anomalia">5.4 Ocorrência na rodada cancel-B1</h3>
+  <p>Na rodada <code>cancel-B1</code>, os dados brutos registram um recuo de 5,61 s no relógio entre dois pontos consecutivos. Com isso, o k6 calculou o RPS sobre 54,19 s, e não sobre 60 s, e a rodada registrou 65,88 RPS para 3.570 requisições. As 3.570 operações tiveram sucesso e geraram 3.570 cancelamentos persistidos, como nas outras repetições. A equipe preservou o valor original. Como a tabela usa a mediana, o RPS de B no cancelamento ficou em 59,33, valor da rodada B3. Usar o ponto médio entre B2 e B3 daria 59,27 RPS, sem alterar a conclusão. [<a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/performance/official-victor-20261208-181413/analise.md">Análise completa</a>]</p>
+
+  <h3 id="desempenho-melhorias">5.5 Limitações e melhorias</h3>
+  <p>A coleta foi feita em uma única máquina, com dados sintéticos, Docker Compose e pausa fixa entre requisições. Ela sustenta a comparação entre A e B nesse cenário, mas não representa um ambiente de produção. As melhorias a seguir são propostas e ainda não foram implementadas nem medidas.</p>
+  <ol>
+    <li><b>Reduzir as idas ao banco na criação.</b> Cada reserva executa oito comandos SQL: início da transação, duração do serviço, leitura e ajuste do limite de tempo, pré-checagem, restauração do limite, INSERT e commit. A leitura e o ajuste do limite podem ser unidos em uma única consulta.</li>
+    <li><b>Manter o catálogo em memória por um período curto.</b> Os serviços mudam pouco e são lidos no catálogo, na disponibilidade e em cada criação. O cache precisa ser renovado quando um serviço for alterado.</li>
+    <li><b>Tornar configurável o limite de conexões com o banco.</b> A API usa o padrão da biblioteca <code>pg</code>, de 10 conexões por instância. Com 30 usuários não houve erros, mas a espera por conexão não foi medida. Medi-la em cargas maiores mostraria se o limite precisa de ajuste.</li>
+    <li><b>Testar cargas maiores.</b> Aumentar os usuários ou reduzir a pausa até o p95 ou os erros crescerem mostraria o limite da API e permitiria medir o efeito das melhorias anteriores.</li>
+    <li><b>Conferir a duração monotônica das rodadas.</b> Uma verificação automática antes da consolidação detectaria recuos de relógio como o de <code>cancel-B1</code> em coletas futuras.</li>
+  </ol>
+</section>
+
+<section id="reproducao">
+  <h2>6 Reprodutibilidade</h2>
+  <p>O repositório traz as instruções para subir a API e rodar cada suíte com Docker Compose, além de uma alternativa sem Docker. Para confirmar que essas instruções bastam, Gabriel executou o projeto em 08/12/2026 em seu próprio computador, a partir de um clone limpo da <code>main</code> no commit <code>d688468</code>. Build, OpenAPI, os 44 testes unitários, os 47 de integração, os 25 cenários BDD, os 4 testes de falhas, o smoke HTTP e o smoke do k6 foram aprovados. A conferência da coleta oficial confirmou as 36 rodadas e as 24 comparações.</p>
+  <p>Na reprodução, foi executada também uma dupla A/B de disponibilidade com 60 s de medição. Os resultados ficaram próximos da primeira repetição da coleta oficial e mostraram o mesmo padrão: p95 maior com 30 usuários, vazão triplicada e nenhum erro.</p>
+  <table>
+    <caption>Tabela 11 — Disponibilidade na reprodução e na coleta oficial</caption>
+    <thead><tr><th scope="col">Rodada</th><th scope="col">Origem</th><th scope="col" class="n">Média (ms)</th><th scope="col" class="n">p95 (ms)</th><th scope="col" class="n">RPS</th><th scope="col" class="n">Erros</th></tr></thead>
+    <tbody>
+      <tr><td>A · 10 usuários</td><td>Reprodução</td><td class="n">2,84</td><td class="n">4,65</td><td class="n">19,86</td><td class="n">0%</td></tr>
+      <tr><td>A · 10 usuários</td><td>Oficial (A1)</td><td class="n">3,02</td><td class="n">4,94</td><td class="n">19,85</td><td class="n">0%</td></tr>
+      <tr><td>B · 30 usuários</td><td>Reprodução</td><td class="n">2,80</td><td class="n">5,62</td><td class="n">59,58</td><td class="n">0%</td></tr>
+      <tr><td>B · 30 usuários</td><td>Oficial (B1)</td><td class="n">3,05</td><td class="n">5,93</td><td class="n">59,57</td><td class="n">0%</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">Fonte: <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/reproduction/README.md">evidence/reproduction/README.md</a>. O commit reproduzido tinha 93 passos BDD. Depois dele, 18 cenários ganharam o passo Dado e a suíte passou a ter 111 passos.</p>
+</section>
+
+<section id="conclusao" class="quebra">
+  <h2>7 Conclusão</h2>
+  <p>O AgendaFácil implementou os cinco requisitos funcionais e as sete regras de negócio do enunciado, e os três desafios foram cumpridos acima do mínimo pedido: 25 cenários BDD em vez de 3, três cenários de falha mais um de referência em vez de 2, e os dois experimentos de carga aplicados às seis operações, com três repetições cada.</p>
+
+  <h3>Principais aprendizados</h3>
+  <ul>
+    <li><b>Conferir o estado persistido, e não só a resposta.</b> Nos cenários BDD e na injeção de falhas, a leitura do banco por outra conexão mostrou se a regra de negócio foi preservada. Um <code>500</code> correto pode esconder uma reserva gravada pela metade, e foi a leitura independente que descartou essa hipótese.</li>
+    <li><b>Regras de concorrência precisam do banco.</b> Uma verificação feita só na aplicação pode deixar passar dois pedidos simultâneos. Por isso a regra de sobreposição também foi colocada no PostgreSQL, como restrição de exclusão, e o cenário de disputa terminou com uma única reserva ativa.</li>
+    <li><b>Isolamento torna os testes confiáveis.</b> Relógio fixo, banco limpo a cada cenário e execução em ordem aleatória deram resultados idênticos em execuções diferentes.</li>
+    <li><b>Um teste de carga mede o que foi configurado.</b> Com pausa fixa entre chamadas, a vazão é limitada pelo próprio script. O experimento compara a latência entre 10 e 30 usuários, mas não mede a capacidade máxima.</li>
+    <li><b>Guardar os dados brutos permite explicar anomalias.</b> O recuo de relógio em <code>cancel-B1</code> só pôde ser identificado e explicado porque os dados de cada rodada foram preservados.</li>
+  </ul>
+
+  <h3>Limitações identificadas</h3>
+  <ul>
+    <li>Os testes de desempenho usaram uma única máquina, dados sintéticos e uma carga que não levou a API ao limite.</li>
+    <li>As falhas foram injetadas na transação de escrita. A leitura do catálogo e as consultas de listagem não foram submetidas a falhas.</li>
+    <li>Os dois casos de erro interno retornam a mesma resposta genérica e o servidor ainda não registra a etapa em que a falha ocorreu.</li>
+  </ul>
+
+  <h3>Melhorias propostas</h3>
+  <ul>
+    <li>Registrar no servidor a etapa, o SQLSTATE e um identificador de cada requisição com falha, e medir a pré-checagem de conflito (seção 4.4).</li>
+    <li>Reduzir os comandos SQL da criação, manter o catálogo em memória por um período curto e tornar configurável o limite de conexões (seção 5.5).</li>
+    <li>Repetir os testes de carga sem a pausa fixa, ou com mais usuários, para encontrar o limite da API e medir o efeito dessas mudanças.</li>
+  </ul>
+</section>
+
+<section id="apendice-a" class="quebra">
+  <h2>Apêndice A — Entregáveis e localização no repositório</h2>
+  <table>
+    <caption>Tabela 12 — Entregáveis pedidos no enunciado</caption>
+    <thead><tr><th scope="col">Entregável</th><th scope="col">Localização</th></tr></thead>
+    <tbody>
+      <tr><td>Código-fonte da aplicação</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/src">src/</a> e <a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/db">db/</a></td></tr>
+      <tr><td>Funcionalidades escolhidas e regras de negócio</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/README.md">README.md</a> e <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/docs/arquitetura.md">docs/arquitetura.md</a></td></tr>
+      <tr><td>BDD · Descrição dos cenários</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/docs/matriz.md#cobertura-bdd">docs/matriz.md</a> e <a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/test/bdd/features">test/bdd/features/</a></td></tr>
+      <tr><td>BDD · Código dos testes</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/test/bdd">test/bdd/</a></td></tr>
+      <tr><td>BDD · Evidências de execução</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/evidence/bdd">evidence/bdd/</a></td></tr>
+      <tr><td>Falhas · Pontos de injeção</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/fault/README.md">evidence/fault/README.md</a></td></tr>
+      <tr><td>Falhas · Código dos testes</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/test/fault">test/fault/</a> e <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/test/support/fault-harness.cjs">test/support/fault-harness.cjs</a></td></tr>
+      <tr><td>Falhas · Evidências e análise</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/fault/resultados.json">evidence/fault/resultados.json</a> e <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/fault/README.md#análise">análise</a></td></tr>
+      <tr><td>Desempenho · Scripts</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/perf">perf/</a></td></tr>
+      <tr><td>Desempenho · Evidências e métricas</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/tree/main/evidence/performance/official-victor-20261208-181413">evidence/performance/official-victor-20261208-181413/</a></td></tr>
+      <tr><td>Desempenho · Comparação, análise e melhorias</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/performance/official-victor-20261208-181413/analise.md">analise.md</a></td></tr>
+      <tr><td>Instruções de instalação e execução</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/README.md">README.md</a>, <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/docs/ambiente.md">docs/ambiente.md</a> e <a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/docs/desempenho.md">docs/desempenho.md</a></td></tr>
+      <tr><td>Reprodução em outra máquina</td><td><a href="https://github.com/Victorgabrielcruz/AgendaFacil/blob/main/evidence/reproduction/README.md">evidence/reproduction/</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="apendice-b">
+  <h2>Apêndice B — Divisão do trabalho</h2>
+  <p>O trabalho foi dividido em tarefas registradas como issues no GitHub, e as entregas entraram na <code>main</code> por pull requests.</p>
+  <table>
+    <caption>Tabela 13 — Responsáveis por frente</caption>
+    <thead><tr><th scope="col">Integrante</th><th scope="col">Frente</th><th scope="col">Tarefas</th></tr></thead>
+    <tbody>
+      <tr><td>Víctor Gabriel Cruz Pereira</td><td>API, persistência, Swagger, CI, relatório e entrega</td><td>V01 a V10</td></tr>
+      <tr><td>Matheus Fernandes de Oliveira</td><td>BDD com Cucumber.js</td><td>M01 a M05</td></tr>
+      <tr><td>Gabriel Cardoso dos Santos</td><td>Injeção de falhas e reprodução em outra máquina</td><td>G01 a G05 e M06</td></tr>
+      <tr><td>Thyago Marques Correa</td><td>Testes de desempenho com k6</td><td>T01 a T08</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">Fonte: <a href="https://github.com/Victorgabrielcruz/AgendaFacil/issues?q=is%3Aissue">issues do repositório</a>.</p>
+</section>
+
 </main>
 </body>
 </html>
