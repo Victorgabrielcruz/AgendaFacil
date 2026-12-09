@@ -40,7 +40,7 @@ A aplicação não apresentou limitação perceptível até 30 usuários. O aume
 
 1. **Reduzir as idas ao banco na criação**, a operação mais lenta. Cada reserva executa oito comandos SQL: início da transação, duração do serviço, leitura e ajuste do limite de tempo, pré-checagem, restauração do limite, INSERT e commit. A leitura e o ajuste do limite podem ser unidos em uma consulta. [Serviço de criação](../../../src/modules/appointments/service.ts)
 2. **Guardar o catálogo em memória por um período curto.** Os serviços mudam pouco e são consultados no catálogo, na disponibilidade e em cada criação. O cache precisa ser renovado quando um serviço for alterado.
-3. **Tornar configurável o limite de conexões com o banco.** A API usa o padrão da biblioteca `pg`, de 10 conexões por instância. Esta carga não o pressionou, mas ele pode formar fila com mais requisições simultâneas. [Configuração do servidor](../../../src/server.ts)
+3. **Tornar configurável o limite de conexões com o banco.** A API usa o padrão da biblioteca `pg`, de 10 conexões por instância. Com 30 usuários virtuais, não observamos erros nem identificamos o ponto de saturação. A espera por conexão não foi medida. Em cargas maiores, medir essa espera ajudaria a avaliar se o limite precisa de ajuste. [Configuração do servidor](../../../src/server.ts)
 4. **Testar cargas maiores**, aumentando os usuários ou reduzindo a pausa até o p95 ou os erros crescerem. Isso mostraria o limite da API e permitiria medir o ganho das mudanças anteriores.
 
 Essas melhorias são propostas e ainda não foram implementadas nem medidas.
