@@ -2,6 +2,8 @@
 
 Gabriel Cardoso executou a M06 em 08/12/2026, no próprio PC e a partir de um clone limpo da `main` em `d688468d6cd48b8e3d56d5c81bacb7f5719614f0`. A tarefa era de Matheus e foi repassada a Gabriel. [Ambiente e versões](m06-gabriel-20261208-215823/01-ambiente.txt) · [Observações](m06-gabriel-20261208-215823/10-observacoes.txt)
 
+Os logs principais podem ser lidos nesta pasta. O pacote completo inclui também os metadados e os dados brutos do k6. [Pacote da M06](M06-Gabriel-20261208-215823.zip)
+
 ## Resultados
 
 | Verificação | Resultado | Log |
@@ -27,4 +29,4 @@ Cada rodada teve 10 s de aquecimento e 60 s de medição. A tabela compara a rep
 | B · 30 usuários | Reprodução | 2,80 | 5,62 | 59,58 | 0% |
 | B · 30 usuários | Oficial | 3,05 | 5,93 | 59,57 | 0% |
 
-Nas duas máquinas, o p95 subiu com 30 usuários, a vazão triplicou e não houve erros. [Resumo em CSV](m06-gabriel-20261208-215823/08-resumo-dupla.csv) · [Metadados](m06-gabriel-20261208-215823/k6/m06-gabriel-20261208-215823/run.json) · [Coleta oficial](../performance/official-victor-20261208-181413/comparacao.md)
+Nas duas máquinas, o p95 subiu com 30 usuários, a vazão triplicou e não houve erros. [Resumo em CSV](m06-gabriel-20261208-215823/08-resumo-dupla.csv) · [Coleta oficial](../performance/official-victor-20261208-181413/comparacao.md)
