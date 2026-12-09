@@ -1,0 +1,7 @@
+﻿SHA d688468d6cd48b8e3d56d5c81bacb7f5719614f0
+Data 2026-12-08T21:58:26.6166767-03:00
+Operador Gabriel Cardoso
+Maquina PC do Gabriel / Windows 10.0.26200.0 / AMD Ryzen 5 3600 6-Core Processor / 16 GB RAM
+Docker Engine 29.10.1
+Docker Compose version v5.8.1
+git version 2.55.0.windows.4

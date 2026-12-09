@@ -1,0 +1,230 @@
+docker compose -p agendafacil-m06-20261208-215823 ["--profile","perf","run","--rm","--build","perf-runner","npm","run","perf","--","--suite","smoke","--run","m06-smoke-20261208-215823","--sha","d688468d6cd48b8e3d56d5c81bacb7f5719614f0"]
+ Image agendafacil-m06-20261208-215823-perf-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 645B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.14kB done
+#2 DONE 0.4s
+
+#3 [internal] load metadata for docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 94B done
+#4 DONE 0.3s
+
+#5 [internal] load build context
+#5 transferring context: 1.50kB done
+#5 DONE 0.7s
+
+#6 [node-base 1/3] FROM docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#6 resolve docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#6 resolve docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df 0.8s done
+#6 DONE 1.0s
+
+#7 [runtime 1/6] RUN npm ci --omit=dev
+#7 CACHED
+
+#8 [node-base 2/3] WORKDIR /app
+#8 CACHED
+
+#9 [sources 2/3] COPY tsconfig.json ./
+#9 CACHED
+
+#10 [build 1/1] RUN npm run build
+#10 CACHED
+
+#11 [node-base 3/3] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [sources 3/3] COPY src ./src
+#12 CACHED
+
+#13 [runtime 4/6] COPY docs/openapi.json ./docs/openapi.json
+#13 CACHED
+
+#14 [runtime 5/6] COPY docs/swagger ./docs/swagger
+#14 CACHED
+
+#15 [runtime 2/6] COPY --from=build /app/dist ./dist
+#15 CACHED
+
+#16 [sources 1/3] RUN npm ci
+#16 CACHED
+
+#17 [runtime 3/6] COPY db ./db
+#17 CACHED
+
+#18 [runtime 6/6] COPY scripts/smoke.mjs ./scripts/smoke.mjs
+#18 CACHED
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers done
+#19 exporting manifest sha256:e0f76a194a9823b25a635d3ef83115af445ba84196ff3ae483cbd0c5ea468a86 0.1s done
+#19 exporting config sha256:0423f44e8a056c3632aa6ae17c87ff73ab5deffdaa052590e31d741fb8220ca8 0.1s done
+#19 exporting attestation manifest sha256:a26e43dee857389777da6a274c81146495dd32d41b110655e4083786ba9b691e
+#19 exporting attestation manifest sha256:a26e43dee857389777da6a274c81146495dd32d41b110655e4083786ba9b691e 0.5s done
+#19 exporting manifest list sha256:f55a7e63bc29a81f431394675528f4f926d1c3f21f2c296836d20c61093301b5
+#19 exporting manifest list sha256:f55a7e63bc29a81f431394675528f4f926d1c3f21f2c296836d20c61093301b5 0.5s done
+#19 naming to docker.io/library/agendafacil-m06-20261208-215823-perf-api:latest
+#19 naming to docker.io/library/agendafacil-m06-20261208-215823-perf-api:latest 0.1s done
+#19 unpacking to docker.io/library/agendafacil-m06-20261208-215823-perf-api:latest 0.1s done
+#19 DONE 2.1s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image agendafacil-m06-20261208-215823-perf-api Built 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Running 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Running 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Waiting 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Healthy 
+ Image agendafacil-m06-20261208-215823-perf-runner Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.23kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.14kB done
+#2 DONE 0.4s
+
+#3 [internal] load metadata for docker.io/grafana/k6:2.0.0@sha256:a33a0cfdc4d2483d6b7a3a22e726a499ff2831a671a49239104cd34a9937523c
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#4 DONE 0.6s
+
+#3 [internal] load metadata for docker.io/grafana/k6:2.0.0@sha256:a33a0cfdc4d2483d6b7a3a22e726a499ff2831a671a49239104cd34a9937523c
+#3 DONE 4.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 94B done
+#5 DONE 0.3s
+
+#6 [internal] load build context
+#6 transferring context: 49.12kB done
+#6 DONE 0.7s
+
+#7 [node-base 1/3] FROM docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#7 resolve docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#7 resolve docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df 1.3s done
+#7 DONE 1.5s
+
+#8 [k6-binary 1/1] FROM docker.io/grafana/k6:2.0.0@sha256:a33a0cfdc4d2483d6b7a3a22e726a499ff2831a671a49239104cd34a9937523c
+#8 resolve docker.io/grafana/k6:2.0.0@sha256:a33a0cfdc4d2483d6b7a3a22e726a499ff2831a671a49239104cd34a9937523c 1.3s done
+#8 ...
+
+#9 [sources 2/3] COPY tsconfig.json ./
+#9 CACHED
+
+#10 [node-base 2/3] WORKDIR /app
+#10 CACHED
+
+#11 [node-base 3/3] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [sources 1/3] RUN npm ci
+#12 CACHED
+
+#13 [sources 3/3] COPY src ./src
+#13 CACHED
+
+#8 [k6-binary 1/1] FROM docker.io/grafana/k6:2.0.0@sha256:a33a0cfdc4d2483d6b7a3a22e726a499ff2831a671a49239104cd34a9937523c
+#8 DONE 4.4s
+
+#8 [k6-binary 1/1] FROM docker.io/grafana/k6:2.0.0@sha256:a33a0cfdc4d2483d6b7a3a22e726a499ff2831a671a49239104cd34a9937523c
+#8 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0B / 32B 0.2s
+#8 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.3s
+#8 sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 0B / 29.92MB 0.2s
+#8 sha256:d26fab839b568d42d2f5c260cf09f36ab6700a38a9b8a8e05fdf693873df141d 0B / 936B 0.2s
+#8 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 1.0s done
+#8 sha256:d26fab839b568d42d2f5c260cf09f36ab6700a38a9b8a8e05fdf693873df141d 936B / 936B 0.6s
+#8 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0B / 3.86MB 0.2s
+#8 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 2.10MB / 3.86MB 0.3s
+#8 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 0.6s
+#8 sha256:d26fab839b568d42d2f5c260cf09f36ab6700a38a9b8a8e05fdf693873df141d 936B / 936B 0.9s done
+#8 sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 5.24MB / 29.92MB 1.5s
+#8 sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 9.44MB / 29.92MB 1.7s
+#8 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 0.9s done
+#8 sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 14.68MB / 29.92MB 1.8s
+#8 sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 17.83MB / 29.92MB 2.0s
+#8 sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 22.02MB / 29.92MB 2.1s
+#8 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb
+#8 sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 26.21MB / 29.92MB 2.3s
+#8 sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 29.92MB / 29.92MB 2.6s
+#8 sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 29.92MB / 29.92MB 3.0s done
+#8 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 1.1s done
+#8 DONE 8.3s
+
+#8 [k6-binary 1/1] FROM docker.io/grafana/k6:2.0.0@sha256:a33a0cfdc4d2483d6b7a3a22e726a499ff2831a671a49239104cd34a9937523c
+#8 extracting sha256:d26fab839b568d42d2f5c260cf09f36ab6700a38a9b8a8e05fdf693873df141d
+#8 extracting sha256:d26fab839b568d42d2f5c260cf09f36ab6700a38a9b8a8e05fdf693873df141d 0.8s done
+#8 DONE 9.1s
+
+#8 [k6-binary 1/1] FROM docker.io/grafana/k6:2.0.0@sha256:a33a0cfdc4d2483d6b7a3a22e726a499ff2831a671a49239104cd34a9937523c
+#8 extracting sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4
+#8 extracting sha256:78179edfdd48d41aa95f5a7f0da2092cc2a3259943e6054db50ec1d7ec4327a4 1.2s done
+#8 DONE 10.3s
+
+#8 [k6-binary 1/1] FROM docker.io/grafana/k6:2.0.0@sha256:a33a0cfdc4d2483d6b7a3a22e726a499ff2831a671a49239104cd34a9937523c
+#8 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+#8 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.5s done
+#8 DONE 10.8s
+
+#14 [perf-runner 1/4] COPY --from=k6-binary /usr/bin/k6 /usr/local/bin/k6
+#14 DONE 2.5s
+
+#15 [perf-runner 2/4] COPY db ./db
+#15 DONE 1.4s
+
+#16 [perf-runner 3/4] COPY perf ./perf
+#16 DONE 1.7s
+
+#17 [perf-runner 4/4] COPY Dockerfile compose.yaml ./
+#17 DONE 1.9s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 7.3s done
+#18 exporting manifest sha256:4f6f745d25589dc2c333abfebe5fd4050d9e707b7ad290ab1d10738a98befcf8
+#18 exporting manifest sha256:4f6f745d25589dc2c333abfebe5fd4050d9e707b7ad290ab1d10738a98befcf8 0.4s done
+#18 exporting config sha256:e559c0e43142ffcba339e32bfa409f46ee7bcb05f6a336d5af6c0d18d1d5f1fe
+#18 exporting config sha256:e559c0e43142ffcba339e32bfa409f46ee7bcb05f6a336d5af6c0d18d1d5f1fe 0.4s done
+#18 exporting attestation manifest sha256:f76d0d45b6f5392d175c76d3567ca439a50b80d90bfc883f97bcd0dfce921e82
+#18 exporting attestation manifest sha256:f76d0d45b6f5392d175c76d3567ca439a50b80d90bfc883f97bcd0dfce921e82 0.5s done
+#18 exporting manifest list sha256:c64dc940fd2790f2295bfb00961a5fd4316e5e24b6fd8ed541e6df3c249529a4
+#18 exporting manifest list sha256:c64dc940fd2790f2295bfb00961a5fd4316e5e24b6fd8ed541e6df3c249529a4 0.4s done
+#18 naming to docker.io/library/agendafacil-m06-20261208-215823-perf-runner:latest
+#18 naming to docker.io/library/agendafacil-m06-20261208-215823-perf-runner:latest 0.1s done
+#18 unpacking to docker.io/library/agendafacil-m06-20261208-215823-perf-runner:latest
+#18 unpacking to docker.io/library/agendafacil-m06-20261208-215823-perf-runner:latest 2.4s done
+#18 DONE 11.9s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ Image agendafacil-m06-20261208-215823-perf-runner Built 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Waiting 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Healthy 
+ Container agendafacil-m06-20261208-215823-perf-runner-run-c110a59d4f61 Creating 
+ Container agendafacil-m06-20261208-215823-perf-runner-run-c110a59d4f61 Created 
+
+> agendafacil@0.0.0 perf
+> node perf/run.mjs --suite smoke --run m06-smoke-20261208-215823 --sha d688468d6cd48b8e3d56d5c81bacb7f5719614f0
+
+Iniciando services-S1 (preflight)
+{"round":"services-S1","vus":1,"seconds":2,"checks":{"requests":4,"rps":1.9883603907940612,"meanMs":1.5144669999999998,"p95Ms":1.6867058,"operationErrorRate":0,"operationErrors":0,"successfulOperations":4,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":0,"exhausted":0},"rows":16,"targets":0,"writes":0,"seedChecksum":"6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729","datasetChecksum":"6fce07da75186f88e81dca3aa994973a25efdeafb7b68d8023823f5133572e8d"}
+Iniciando create-S1 (preflight)
+{"round":"create-S1","vus":1,"seconds":2,"checks":{"requests":4,"rps":1.7739184195771247,"meanMs":62.2615545,"p95Ms":140.63182684999995,"operationErrorRate":0,"operationErrors":0,"successfulOperations":4,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":0,"exhausted":0},"rows":16,"targets":4000,"writes":4,"seedChecksum":"6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729","datasetChecksum":"e7790f016b815d1a9a2899749ffb40dc791c49f1fa3d38986c3d93b9de0183b3"}
+Iniciando list-S1 (preflight)
+{"round":"list-S1","vus":1,"seconds":2,"checks":{"requests":4,"rps":1.985742394429774,"meanMs":2.13250675,"p95Ms":2.5957208,"operationErrorRate":0,"operationErrors":0,"successfulOperations":4,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":0,"exhausted":0},"rows":16,"targets":0,"writes":0,"seedChecksum":"6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729","datasetChecksum":"f4c5528571aa159b85978f3427b8662658ac66cab62c249ddc347fbfe47d22a8"}
+Iniciando by-id-S1 (preflight)
+{"round":"by-id-S1","vus":1,"seconds":2,"checks":{"requests":4,"rps":1.9879573766531775,"meanMs":1.71595325,"p95Ms":2.0841841,"operationErrorRate":0,"operationErrors":0,"successfulOperations":4,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":0,"exhausted":0},"rows":16,"targets":14,"writes":0,"seedChecksum":"6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729","datasetChecksum":"37217d6c3ab01d22029e1aa8366495ef7b9b9367b85cb022aa7f164886cf0509"}
+Iniciando cancel-S1 (preflight)
+{"round":"cancel-S1","vus":1,"seconds":2,"checks":{"requests":4,"rps":1.7708399299426505,"meanMs":63.17759175,"p95Ms":147.79697944999995,"operationErrorRate":0,"operationErrors":0,"successfulOperations":4,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":0,"exhausted":0},"rows":4016,"targets":4000,"writes":4,"seedChecksum":"82aa0747ce3336ee6292956e2b1ab624effb39faa9bc4a963052cd15f43a7e1c","datasetChecksum":"8af133baa5f0844e5e2221864e88a76d40b758bb6c4d9eeec74b9b257c980afd"}
+Iniciando availability-S1 (preflight)
+{"round":"availability-S1","vus":1,"seconds":2,"checks":{"requests":4,"rps":1.9805529084104303,"meanMs":3.2385362499999997,"p95Ms":3.9014852499999995,"operationErrorRate":0,"operationErrors":0,"successfulOperations":4,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":0,"exhausted":0},"rows":16,"targets":0,"writes":0,"seedChecksum":"6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729","datasetChecksum":"aa46f2528a2cc24bfdd4b8eec209800df649bc853fcccae482311af8d818f54e"}
+Controle semântico HTTP 200: {"requests":2,"rps":1.9872739605912069,"meanMs":1.8410659999999999,"p95Ms":2.8138957999999996,"operationErrorRate":1,"operationErrors":2,"successfulOperations":0,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":2,"exhausted":0}
+Resultados locais em /runs/m06-smoke-20261208-215823
+exit code 0

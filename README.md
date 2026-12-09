@@ -2,6 +2,43 @@
 
 API REST de agendamento para uma barbearia. O sistema consulta serviços, confirma e cancela reservas, preserva o histórico e calcula horários disponíveis considerando a duração de cada serviço.
 
+Trabalho final de Teste de Software, com BDD, injeção de falhas e testes de desempenho.
+
+**Equipe:** Gabriel Cardoso dos Santos, Matheus Fernandes de Oliveira, Thyago Marques Correa e Víctor Gabriel Cruz Pereira.
+
+**Tecnologias:** Node.js, TypeScript, Express, PostgreSQL, Jest, Cucumber.js, k6, Swagger e Docker Compose.
+
+## Funcionalidades e regras
+
+| Requisito | Funcionalidade |
+| --- | --- |
+| RF01 | Consultar serviços com nome, descrição, preço e duração. |
+| RF02 | Realizar agendamento com dados do cliente, serviço, data e horário. |
+| RF03 | Consultar os agendamentos, em lista ou por identificador. |
+| RF04 | Cancelar um agendamento. |
+| RF05 | Verificar horários disponíveis e impedir conflitos. |
+
+| Regra | Como foi aplicada |
+| --- | --- |
+| RN01 | Nome e telefone do cliente são obrigatórios. |
+| RN02 | Só é possível agendar serviços do catálogo. |
+| RN03 | O horário precisa ser futuro. |
+| RN04 | Dois agendamentos ativos não podem se sobrepor, considerando a duração do serviço. |
+| RN05 | Só é possível cancelar um agendamento existente e ainda ativo. |
+| RN06 | O cancelamento libera o horário. |
+| RN07 | A confirmação só ocorre depois das validações e da gravação no banco. |
+
+A equipe também definiu atendimento de segunda a sábado, das 9h às 18h, inícios a cada 15 minutos e cancelamento permitido somente antes do início. [Detalhes das regras](docs/arquitetura.md#dados-e-regras)
+
+## Resultados dos testes
+
+| Desafio | Resultado | Evidências |
+| --- | --- | --- |
+| BDD | 25 cenários e 111 passos aprovados. | [Cenários e execuções](evidence/bdd/README.md) |
+| Injeção de falhas | 3 falhas provocadas e 1 caso de referência. Os dados permaneceram consistentes em todos. | [Falhas e análise](evidence/fault/README.md) |
+| Desempenho | 36 rodadas de 1 minuto em seis operações, com 10 e 30 usuários. Foram 86.035 requisições sem erros e p95 mediano de até 13,95 ms. | [Resultados e melhorias](evidence/performance/official-victor-20261208-181413/analise.md) |
+| Reprodução | Suítes, smokes e uma dupla A/B aprovados em outra máquina. | [Reprodução](evidence/reproduction/README.md) |
+
 ## Iniciar com Docker Compose
 
 Pré-requisitos de reprodução no [ambiente verificado](docs/ambiente.md). Os comandos abaixo usam Docker com o plugin Compose.
@@ -43,6 +80,25 @@ docker compose exec -T api npm run verify:smoke
 
 O Jest de integração, o Cucumber e a suíte de injeção de falhas usam o banco isolado `agenda_test`. A suíte BDD executa cenários em português por HTTP com relógio fixo e limpa a tabela de agendamentos entre cenários. O smoke usa a API de desenvolvimento, cria uma reserva fictícia e depois a cancela, deixando seu registro no histórico. As etapas automatizadas estão no [workflow da CI](.github/workflows/ci.yml).
 
+### Desempenho com k6
+
+No PowerShell, defina uma senha para o banco de desempenho e rode a verificação rápida das seis operações.
+
+```powershell
+$env:PERF_DB_PASSWORD = [guid]::NewGuid().ToString('N')
+$perfDbUrl = [UriBuilder]::new('postgresql', 'perf-db', 5432, 'agenda_perf')
+$perfDbUrl.UserName = 'agenda_perf'
+$perfDbUrl.Password = $env:PERF_DB_PASSWORD
+$env:PERF_DATABASE_URL = $perfDbUrl.Uri.AbsoluteUri
+docker compose -p agendafacil-perf --profile perf up -d --build --wait perf-api
+docker compose -p agendafacil-perf --profile perf run --rm --build perf-runner npm run perf -- --suite smoke --run smoke-readme
+docker compose -p agendafacil-perf --profile perf down --volumes
+```
+
+Os resultados ficam em `perf-results/`. Para repetir, troque o nome `smoke-readme`. O [protocolo de desempenho](docs/desempenho.md) traz os comandos para Bash e para as rodadas de 1 minuto com 10 e 30 usuários.
+
+### Encerrar
+
 Para parar a aplicação e os serviços de teste, execute `docker compose --profile test down`. Acrescente `--volumes` quando quiser apagar os bancos daquele projeto Compose e recriá-los na próxima inicialização.
 
 <details>
@@ -71,4 +127,6 @@ Em outro terminal, execute `npm run verify:smoke`. Caso altere `PORT` no servido
 - [Evidências e cenários BDD](evidence/bdd/README.md)
 - [Evidências de injeção de falhas](evidence/fault/README.md)
 - [Protocolo e execução de desempenho com k6](docs/desempenho.md)
+- [Evidências de desempenho](evidence/performance/README.md)
+- [Reprodução em outra máquina](evidence/reproduction/README.md)
 - [Roteiro de demonstração](docs/roteiro.md)

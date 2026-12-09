@@ -1,0 +1,19 @@
+docker compose -p agendafacil-m06-20261208-215823 ["--profile","perf","run","--rm","perf-runner","npm","run","perf","--","--suite","pair","--endpoint","availability","--run","m06-gabriel-20261208-215823","--sha","d688468d6cd48b8e3d56d5c81bacb7f5719614f0","--machine","PC do Gabriel / Windows 10.0.26200.0 / AMD Ryzen 5 3600 6-Core Processor / 16 GB RAM","--operators","Gabriel Cardoso"]
+ Container agendafacil-m06-20261208-215823-perf-db-1 Running 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Running 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Waiting 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Healthy 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Waiting 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Healthy 
+ Container agendafacil-m06-20261208-215823-perf-runner-run-123213d4b9dd Creating 
+ Container agendafacil-m06-20261208-215823-perf-runner-run-123213d4b9dd Created 
+
+> agendafacil@0.0.0 perf
+> node perf/run.mjs --suite pair --endpoint availability --run m06-gabriel-20261208-215823 --sha d688468d6cd48b8e3d56d5c81bacb7f5719614f0 --machine PC do Gabriel / Windows 10.0.26200.0 / AMD Ryzen 5 3600 6-Core Processor / 16 GB RAM --operators Gabriel Cardoso
+
+Iniciando availability-A1 (demonstration)
+{"round":"availability-A1","vus":10,"seconds":60,"checks":{"requests":1200,"rps":19.857524855204325,"meanMs":2.8440927558333327,"p95Ms":4.648942999999999,"operationErrorRate":0,"operationErrors":0,"successfulOperations":1200,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":0,"exhausted":0},"rows":16,"targets":0,"writes":0,"seedChecksum":"6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729","datasetChecksum":"aa46f2528a2cc24bfdd4b8eec209800df649bc853fcccae482311af8d818f54e"}
+Iniciando availability-B1 (demonstration)
+{"round":"availability-B1","vus":30,"seconds":60,"checks":{"requests":3600,"rps":59.576064288709965,"meanMs":2.797923429722232,"p95Ms":5.620320499999991,"operationErrorRate":0,"operationErrors":0,"successfulOperations":3600,"httpErrors":0,"nativeHttpFailureRate":0,"semanticErrors":0,"exhausted":0},"rows":16,"targets":0,"writes":0,"seedChecksum":"6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729","datasetChecksum":"aa46f2528a2cc24bfdd4b8eec209800df649bc853fcccae482311af8d818f54e"}
+Resultados locais em /runs/m06-gabriel-20261208-215823
+exit code 0

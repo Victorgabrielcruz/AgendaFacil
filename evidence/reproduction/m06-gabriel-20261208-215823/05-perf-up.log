@@ -1,0 +1,101 @@
+docker compose -p agendafacil-m06-20261208-215823 ["--profile","perf","up","-d","--build","--wait","perf-api"]
+ Image agendafacil-m06-20261208-215823-perf-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 645B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 1.14kB done
+#2 DONE 0.4s
+
+#3 [internal] load metadata for docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#3 DONE 0.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 94B done
+#4 DONE 0.3s
+
+#5 [internal] load build context
+#5 transferring context: 1.50kB done
+#5 DONE 0.5s
+
+#6 [node-base 1/3] FROM docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#6 resolve docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#6 resolve docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df 0.8s done
+#6 DONE 1.0s
+
+#7 [sources 3/3] COPY src ./src
+#7 CACHED
+
+#8 [runtime 2/6] COPY --from=build /app/dist ./dist
+#8 CACHED
+
+#9 [runtime 4/6] COPY docs/openapi.json ./docs/openapi.json
+#9 CACHED
+
+#10 [node-base 3/3] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [sources 2/3] COPY tsconfig.json ./
+#11 CACHED
+
+#12 [build 1/1] RUN npm run build
+#12 CACHED
+
+#13 [runtime 3/6] COPY db ./db
+#13 CACHED
+
+#14 [runtime 5/6] COPY docs/swagger ./docs/swagger
+#14 CACHED
+
+#15 [node-base 2/3] WORKDIR /app
+#15 CACHED
+
+#16 [runtime 1/6] RUN npm ci --omit=dev
+#16 CACHED
+
+#17 [sources 1/3] RUN npm ci
+#17 CACHED
+
+#18 [runtime 6/6] COPY scripts/smoke.mjs ./scripts/smoke.mjs
+#18 CACHED
+
+#19 exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:e0f76a194a9823b25a635d3ef83115af445ba84196ff3ae483cbd0c5ea468a86
+#19 exporting manifest sha256:e0f76a194a9823b25a635d3ef83115af445ba84196ff3ae483cbd0c5ea468a86 0.5s done
+#19 exporting config sha256:0423f44e8a056c3632aa6ae17c87ff73ab5deffdaa052590e31d741fb8220ca8
+#19 exporting config sha256:0423f44e8a056c3632aa6ae17c87ff73ab5deffdaa052590e31d741fb8220ca8 0.4s done
+#19 exporting attestation manifest sha256:a72e4f30a957875771b7ed4aee3efe338fd31b6fb4bc542268d5a5fd01166b64
+#19 exporting attestation manifest sha256:a72e4f30a957875771b7ed4aee3efe338fd31b6fb4bc542268d5a5fd01166b64 0.5s done
+#19 exporting manifest list sha256:4d6956ba69483017fe39f6242d5c009fd2098c6123976e5eb8e44f6cce1ee2ec
+#19 exporting manifest list sha256:4d6956ba69483017fe39f6242d5c009fd2098c6123976e5eb8e44f6cce1ee2ec 0.6s done
+#19 naming to docker.io/library/agendafacil-m06-20261208-215823-perf-api:latest
+#19 naming to docker.io/library/agendafacil-m06-20261208-215823-perf-api:latest 0.1s done
+#19 unpacking to docker.io/library/agendafacil-m06-20261208-215823-perf-api:latest 0.1s done
+#19 DONE 2.6s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image agendafacil-m06-20261208-215823-perf-api Built 
+ Volume agendafacil-m06-20261208-215823_perf-data Creating 
+ Network agendafacil-m06-20261208-215823_performance Creating 
+ Volume agendafacil-m06-20261208-215823_perf-data Created 
+ Network agendafacil-m06-20261208-215823_performance Created 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Creating 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Created 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Creating 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Created 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Starting 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Started 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Waiting 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Healthy 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Starting 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Started 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Waiting 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Waiting 
+ Container agendafacil-m06-20261208-215823-perf-db-1 Healthy 
+ Container agendafacil-m06-20261208-215823-perf-api-1 Healthy 
+exit code 0

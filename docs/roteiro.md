@@ -13,7 +13,7 @@ git rev-parse HEAD
 docker compose -p agendafacil-demo-bdd --profile test run --rm --build checks npm run test:bdd
 ```
 
-O conjunto M01–M04 possui 25 cenários e 93 passos. As execuções registradas, o mapeamento de cenários e os exemplos de respostas estão nas evidências. [Evidências BDD](../evidence/bdd/README.md)
+O conjunto M01–M04 possui 25 cenários e 111 passos. As execuções registradas, o mapeamento de cenários e os exemplos de respostas estão nas evidências. [Evidências BDD](../evidence/bdd/README.md)
 
 ### Durante a demonstração
 

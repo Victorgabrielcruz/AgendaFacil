@@ -3,6 +3,7 @@
 Funcionalidade: Consultar serviços da barbearia
 
   Cenário: Exibir os três serviços cadastrados com preços e duração
+    Dado que existem serviços cadastrados
     Quando consulto o catálogo de serviços
     Então recebo o catálogo com os serviços abaixo
       | id    | nome  | descrição                | centavos | moeda | minutos |

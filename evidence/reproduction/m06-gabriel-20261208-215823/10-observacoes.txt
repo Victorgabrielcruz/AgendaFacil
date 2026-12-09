@@ -1,0 +1,16 @@
+﻿Observações da reprodução M06
+
+- Executada por Gabriel Cardoso no próprio PC, no lugar do Matheus, responsável original na issue #27.
+- Foram seguidas as etapas do guia da M06 em script único, com operador, máquina e nomes das pastas trocados para Gabriel e logs gravados em UTF-8.
+- Os dados do Docker (imagens e volumes) ficaram no disco D:, um HD (ST1000DM003).
+- Antes do início havia programas abertos em segundo plano (Discord, EA Desktop e Riot Client).
+
+Comparação com a primeira repetição da coleta oficial (availability)
+
+Rodada  Origem    Média ms  p95 ms  RPS    Erros
+A1      Oficial   3,02      4,94    19,85  0
+A1      Gabriel   2,84      4,65    19,86  0
+B1      Oficial   3,05      5,93    59,57  0
+B1      Gabriel   2,80      5,62    59,58  0
+
+As suítes tiveram as contagens esperadas no guia. Os checksums do seed e do dataset são iguais aos da coleta oficial.
