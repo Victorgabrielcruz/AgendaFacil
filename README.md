@@ -2,11 +2,24 @@
 
 API REST de agendamento para uma barbearia. O sistema consulta serviços, confirma e cancela reservas, preserva o histórico e calcula horários disponíveis considerando a duração de cada serviço.
 
-Trabalho final de Teste de Software, com BDD, injeção de falhas e testes de desempenho. [Vídeo demonstrativo](https://github.com/Victorgabrielcruz/AgendaFacil/releases/tag/video-demonstracao)
+Trabalho final de Teste de Software, com BDD, injeção de falhas e testes de desempenho.
 
 **Equipe:** Gabriel Cardoso dos Santos, Matheus Fernandes de Oliveira, Thyago Marques Correa e Víctor Gabriel Cruz Pereira.
 
 **Tecnologias:** Node.js, TypeScript, Express, PostgreSQL, Jest, Cucumber.js, k6, Swagger e Docker Compose.
+
+## Entrega final
+
+| O que consultar | Onde encontrar |
+| --- | --- |
+| Vídeo demonstrativo | [Baixar o MP4 final (9 min 57 s)](https://github.com/Victorgabrielcruz/AgendaFacil/releases/download/video-demonstracao/AgendaFacil-Victor-Teste-de-Software-Final.mp4) |
+| Relatório | [Relatório em PDF](docs/relatorio/AgendaFacil-Relatorio.pdf) e [fonte HTML](docs/relatorio/index.html) |
+| BDD | [Cenários automatizados](test/bdd/features) e [evidências do Cucumber](evidence/bdd/README.md) |
+| Injeção de falhas | [Testes automatizados](test/fault) e [casos, resultados e análise](evidence/fault/README.md) |
+| Desempenho | [Comparação das 36 rodadas](evidence/performance/official-victor-20261208-181413/comparacao.md), [análise](evidence/performance/official-victor-20261208-181413/analise.md) e [scripts k6](perf) |
+| Reprodução e CI | [Execução em outra máquina](evidence/reproduction/README.md) e [CI da versão 1.0.0](https://github.com/Victorgabrielcruz/AgendaFacil/actions/runs/48394274862) |
+| Como executar | [Subir a API](#iniciar-com-docker-compose), [rodar os testes](#verificações) e [seguir a demonstração](docs/roteiro.md) |
+| Versão da entrega | [Tag v1.0.0](https://github.com/Victorgabrielcruz/AgendaFacil/tree/v1.0.0) |
 
 ## Funcionalidades e regras
 
@@ -41,7 +54,14 @@ A equipe também definiu atendimento de segunda a sábado, das 9h às 18h, iníc
 
 ## Iniciar com Docker Compose
 
-Pré-requisitos de reprodução no [ambiente verificado](docs/ambiente.md). Os comandos abaixo usam Docker com o plugin Compose.
+Os comandos abaixo usam Docker com o plugin Compose. Confira o [ambiente verificado](docs/ambiente.md). Se ainda não tiver o repositório no computador, clone-o e entre na pasta.
+
+```sh
+git clone https://github.com/Victorgabrielcruz/AgendaFacil.git
+cd AgendaFacil
+```
+
+Na raiz do projeto, suba a API e execute o smoke HTTP.
 
 ```sh
 docker compose up -d --build --wait api
