@@ -189,3 +189,17 @@ test.each([
     expect(await get(url, path)).toMatchObject({ status, body: { error: { code } } });
   });
 });
+
+test.each([
+  ["GET", "/rota-inexistente"],
+  ["DELETE", `/appointments/${firstId}`],
+])("%s %s retorna 404 em JSON", async (method, path) => {
+  await withTestApi(pool, async (url) => {
+    const response = await fetch(`${url}${path}`, { method, signal: AbortSignal.timeout(4000) });
+    expect(response.status).toBe(404);
+    expect(response.headers.get("content-type")).toMatch(/^application\/json/);
+    expect(await response.json()).toEqual({
+      error: { code: "NOT_FOUND", message: "Recurso não encontrado." },
+    });
+  });
+});

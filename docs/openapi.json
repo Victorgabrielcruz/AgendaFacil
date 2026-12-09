@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "AgendaFácil API",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "description": "API de agendamento de uma barbearia. Use os exemplos como referência e escolha um horário futuro com a consulta de disponibilidade para testar a criação."
   },
   "servers": [

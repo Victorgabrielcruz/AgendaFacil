@@ -2,7 +2,7 @@
 
 API REST de agendamento para uma barbearia. O sistema consulta serviços, confirma e cancela reservas, preserva o histórico e calcula horários disponíveis considerando a duração de cada serviço.
 
-Trabalho final de Teste de Software, com BDD, injeção de falhas e testes de desempenho.
+Trabalho final de Teste de Software, com BDD, injeção de falhas e testes de desempenho. [Vídeo demonstrativo](https://github.com/Victorgabrielcruz/AgendaFacil/releases/tag/video-demonstracao)
 
 **Equipe:** Gabriel Cardoso dos Santos, Matheus Fernandes de Oliveira, Thyago Marques Correa e Víctor Gabriel Cruz Pereira.
 
