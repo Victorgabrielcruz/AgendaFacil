@@ -29,3 +29,9 @@ Imagens verificadas em Linux `x86_64`:
 - A branch padrão é `main`. O GitHub oferece merge por commit para preservar o histórico das tasks nos PRs. A aba Projects está habilitada e ainda não há quadro vinculado ao repositório.
 - O acompanhamento da validação está na [issue V01](https://github.com/Victorgabrielcruz/AgendaFacil/issues/1).
 - A V01 técnica foi verificada na máquina local. A confirmação de acessos da equipe, revisores e disponibilidade da máquina de carga e da segunda máquina permanece na issue.
+
+## Atualização em 09/12/2026
+
+- A instalação do projeto usa o lockfile da aplicação com `npm ci`, no build da imagem e na CI.
+- O k6 foi fixado na versão 2.0.0, por imagem com digest no [Dockerfile](../Dockerfile). [Protocolo de desempenho](desempenho.md)
+- O acompanhamento das tarefas foi feito pelas issues do repositório, sem quadro na aba Projects. A V01 foi concluída e a reprodução na segunda máquina está na [M06](../evidence/reproduction/README.md).
