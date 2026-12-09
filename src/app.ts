@@ -43,6 +43,9 @@ export function createApp(database: Pick<Pool, "query" | "connect">, options: Ap
   app.use("/services", createServicesRouter(database));
   app.use("/appointments", createAppointmentsRouter(database, runInTransaction, clock));
   app.use(documentationRouter);
+  app.use((_request, response) => {
+    sendError(response, 404, "NOT_FOUND", "Recurso não encontrado.");
+  });
   app.use(handleUnexpectedError);
 
   return app;
