@@ -1,0 +1,124 @@
+docker compose -p agendafacil-m06-20261208-215823 ["up","-d","--build","--wait","api"]
+ Image agendafacil-m06-20261208-215823-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 625B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.14kB done
+#2 DONE 0.4s
+
+#3 [internal] load metadata for docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 94B done
+#4 DONE 0.3s
+
+#5 [internal] load build context
+#5 transferring context: 1.50kB 0.0s done
+#5 DONE 0.5s
+
+#6 [node-base 1/3] FROM docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#6 resolve docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+#6 resolve docker.io/library/node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df 0.6s done
+#6 DONE 0.7s
+
+#7 [node-base 2/3] WORKDIR /app
+#7 CACHED
+
+#8 [sources 1/3] RUN npm ci
+#8 CACHED
+
+#9 [sources 2/3] COPY tsconfig.json ./
+#9 CACHED
+
+#10 [sources 3/3] COPY src ./src
+#10 CACHED
+
+#11 [node-base 3/3] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [build 1/1] RUN npm run build
+#12 1.995 
+#12 1.995 > agendafacil@0.0.0 build
+#12 1.995 > tsc -p tsconfig.json
+#12 1.995 
+#12 ...
+
+#13 [runtime 1/6] RUN npm ci --omit=dev
+#13 4.503 
+#13 4.503 added 81 packages, and audited 82 packages in 2s
+#13 4.503 
+#13 4.503 31 packages are looking for funding
+#13 4.503   run `npm fund` for details
+#13 4.505 
+#13 4.505 found 0 vulnerabilities
+#13 4.506 npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+#13 4.506 npm warn allow-scripts   @scarf/scarf@1.4.0 (postinstall: node ./report.js)
+#13 4.506 npm warn allow-scripts
+#13 4.506 npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+#13 4.509 npm notice
+#13 4.509 npm notice New major version of npm available! 11.17.0 -> 12.2.3
+#13 4.509 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#13 4.509 npm notice To update run: npm install -g npm@12.2.3
+#13 4.509 npm notice
+#13 DONE 5.9s
+
+#12 [build 1/1] RUN npm run build
+#12 DONE 6.7s
+
+#14 [runtime 2/6] COPY --from=build /app/dist ./dist
+#14 DONE 1.9s
+
+#15 [runtime 3/6] COPY db ./db
+#15 DONE 1.7s
+
+#16 [runtime 4/6] COPY docs/openapi.json ./docs/openapi.json
+#16 DONE 1.6s
+
+#17 [runtime 5/6] COPY docs/swagger ./docs/swagger
+#17 DONE 1.6s
+
+#18 [runtime 6/6] COPY scripts/smoke.mjs ./scripts/smoke.mjs
+#18 DONE 1.4s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 12.3s done
+#19 exporting manifest sha256:e30ddda50cb548d0e37c97d4163fd233ab003ae0d98cc0d917edb17c2e04b36e
+#19 exporting manifest sha256:e30ddda50cb548d0e37c97d4163fd233ab003ae0d98cc0d917edb17c2e04b36e 0.5s done
+#19 exporting config sha256:8410cb193d8be7f272f8c549714ef353cac8b2933f46721e83267e0d28a92e2a
+#19 exporting config sha256:8410cb193d8be7f272f8c549714ef353cac8b2933f46721e83267e0d28a92e2a 0.4s done
+#19 exporting attestation manifest sha256:518747b9cadf3e14f019e4815c7087dd98ea3b254aaa7c139b78762953954009
+#19 exporting attestation manifest sha256:518747b9cadf3e14f019e4815c7087dd98ea3b254aaa7c139b78762953954009 0.6s done
+#19 exporting manifest list sha256:d618da4021ffecdb83796328d0ea8940aeb72c1f55f2fc30207d70ede0e6475c
+#19 exporting manifest list sha256:d618da4021ffecdb83796328d0ea8940aeb72c1f55f2fc30207d70ede0e6475c 0.5s done
+#19 naming to docker.io/library/agendafacil-m06-20261208-215823-api:latest
+#19 naming to docker.io/library/agendafacil-m06-20261208-215823-api:latest 0.1s done
+#19 unpacking to docker.io/library/agendafacil-m06-20261208-215823-api:latest
+#19 unpacking to docker.io/library/agendafacil-m06-20261208-215823-api:latest 3.7s done
+#19 DONE 18.8s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image agendafacil-m06-20261208-215823-api Built 
+ Volume agendafacil-m06-20261208-215823_dev-data Creating 
+ Network agendafacil-m06-20261208-215823_development Creating 
+ Volume agendafacil-m06-20261208-215823_dev-data Created 
+ Network agendafacil-m06-20261208-215823_development Created 
+ Container agendafacil-m06-20261208-215823-db-1 Creating 
+ Container agendafacil-m06-20261208-215823-db-1 Created 
+ Container agendafacil-m06-20261208-215823-api-1 Creating 
+ Container agendafacil-m06-20261208-215823-api-1 Created 
+ Container agendafacil-m06-20261208-215823-db-1 Starting 
+ Container agendafacil-m06-20261208-215823-db-1 Started 
+ Container agendafacil-m06-20261208-215823-db-1 Waiting 
+ Container agendafacil-m06-20261208-215823-db-1 Healthy 
+ Container agendafacil-m06-20261208-215823-api-1 Starting 
+ Container agendafacil-m06-20261208-215823-api-1 Started 
+ Container agendafacil-m06-20261208-215823-api-1 Waiting 
+ Container agendafacil-m06-20261208-215823-db-1 Waiting 
+ Container agendafacil-m06-20261208-215823-db-1 Healthy 
+ Container agendafacil-m06-20261208-215823-api-1 Healthy 
+exit code 0

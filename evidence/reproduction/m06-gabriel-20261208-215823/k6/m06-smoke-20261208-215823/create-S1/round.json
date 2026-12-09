@@ -1,0 +1,42 @@
+{
+  "id": "create-S1",
+  "endpoint": "create",
+  "condition": "S",
+  "repetition": 1,
+  "vus": 1,
+  "seconds": 2,
+  "warmupSeconds": 0,
+  "kind": "preflight",
+  "sha": "d688468d6cd48b8e3d56d5c81bacb7f5719614f0",
+  "fingerprint": "2cc8a04db6c0d31ca8a44c70bc2dd9b65d86dc59b23d0fc142eca59a4b1dcfc3",
+  "warmup": null,
+  "measured": {
+    "startedAt": "2026-12-09T01:04:07.549Z",
+    "finishedAt": "2026-12-09T01:04:09.961Z",
+    "summary": {
+      "requests": 4,
+      "rps": 1.7739184195771247,
+      "meanMs": 62.2615545,
+      "p95Ms": 140.63182684999995,
+      "operationErrorRate": 0,
+      "operationErrors": 0,
+      "successfulOperations": 4,
+      "httpErrors": 0,
+      "nativeHttpFailureRate": 0,
+      "semanticErrors": 0,
+      "exhausted": 0
+    },
+    "seedChecksum": "6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729",
+    "datasetChecksum": "e7790f016b815d1a9a2899749ffb40dc791c49f1fa3d38986c3d93b9de0183b3",
+    "targets": 4000,
+    "before": {
+      "total": 16,
+      "cancelled": 2
+    },
+    "after": {
+      "total": 20,
+      "cancelled": 2
+    },
+    "writes": 4
+  }
+}

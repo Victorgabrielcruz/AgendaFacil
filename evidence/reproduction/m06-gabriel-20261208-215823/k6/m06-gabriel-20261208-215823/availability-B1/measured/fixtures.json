@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-16",
+  "serviceId": "corte",
+  "timeZone": "America/Sao_Paulo",
+  "blocked": "2026-12-16T13:00:00.000Z",
+  "released": "2026-12-16T14:00:00.000Z",
+  "adjacent": "2026-12-16T13:45:00.000Z",
+  "expectedCount": 31
+}

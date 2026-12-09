@@ -1,0 +1,14 @@
+docker compose -p agendafacil-m06-20261208-215823 ["exec","-T","api","npm","run","verify:smoke"]
+
+> agendafacil@0.0.0 verify:smoke
+> node scripts/smoke.mjs
+
+OpenAPI e Swagger UI servidos pela aplicação com as seis operações de negócio.
+GET /services → 200, catálogo e serviço de 30 minutos encontrados.
+GET /appointments/availability?serviceId=corte&date=2026-12-09 → 200, horário livre 2026-12-09T12:00:00.000Z.
+POST /appointments → 201, reserva confirmada.
+GET /appointments → 200, reserva encontrada na listagem do dia.
+GET /appointments/{id} → 200, igual à reserva criada.
+PATCH /appointments/{id}/cancel → 200, reserva cancelada.
+Histórico preservado e horário restaurado após cancelamento.
+exit code 0

@@ -1,0 +1,4 @@
+﻿Coleta oficial conferida: official-victor-20261208-181413
+SHA medido: ce5bc4269fdf0365ee19efa75998e3e107d4346c
+36 rodadas oficiais de 60 s e 24 comparacoes.
+A reproducao no PC do Gabriel esta arquivada separadamente.

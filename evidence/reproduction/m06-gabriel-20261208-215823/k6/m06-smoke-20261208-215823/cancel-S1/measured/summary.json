@@ -1,0 +1,13 @@
+{
+  "requests": 4,
+  "rps": 1.7708399299426505,
+  "meanMs": 63.17759175,
+  "p95Ms": 147.79697944999995,
+  "operationErrorRate": 0,
+  "operationErrors": 0,
+  "successfulOperations": 4,
+  "httpErrors": 0,
+  "nativeHttpFailureRate": 0,
+  "semanticErrors": 0,
+  "exhausted": 0
+}

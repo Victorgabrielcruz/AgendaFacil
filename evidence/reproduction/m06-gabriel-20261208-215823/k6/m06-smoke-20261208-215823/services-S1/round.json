@@ -1,0 +1,42 @@
+{
+  "id": "services-S1",
+  "endpoint": "services",
+  "condition": "S",
+  "repetition": 1,
+  "vus": 1,
+  "seconds": 2,
+  "warmupSeconds": 0,
+  "kind": "preflight",
+  "sha": "d688468d6cd48b8e3d56d5c81bacb7f5719614f0",
+  "fingerprint": "2cc8a04db6c0d31ca8a44c70bc2dd9b65d86dc59b23d0fc142eca59a4b1dcfc3",
+  "warmup": null,
+  "measured": {
+    "startedAt": "2026-12-09T01:04:05.411Z",
+    "finishedAt": "2026-12-09T01:04:07.466Z",
+    "summary": {
+      "requests": 4,
+      "rps": 1.9883603907940612,
+      "meanMs": 1.5144669999999998,
+      "p95Ms": 1.6867058,
+      "operationErrorRate": 0,
+      "operationErrors": 0,
+      "successfulOperations": 4,
+      "httpErrors": 0,
+      "nativeHttpFailureRate": 0,
+      "semanticErrors": 0,
+      "exhausted": 0
+    },
+    "seedChecksum": "6d04853b2958986c6caf62bdcddd521f050115ea668e60b72b8d40425d1a7729",
+    "datasetChecksum": "6fce07da75186f88e81dca3aa994973a25efdeafb7b68d8023823f5133572e8d",
+    "targets": 0,
+    "before": {
+      "total": 16,
+      "cancelled": 2
+    },
+    "after": {
+      "total": 16,
+      "cancelled": 2
+    },
+    "writes": 0
+  }
+}
