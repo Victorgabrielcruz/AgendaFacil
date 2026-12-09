@@ -1,5 +1,7 @@
 # AgendaFácil — Relatório técnico
 
+A versão completa do relatório, em A4, está em [PDF](relatorio/AgendaFacil-Relatorio.pdf). A fonte editável é a [página HTML](relatorio/index.html).
+
 ## API e persistência
 
 O AgendaFácil foi desenvolvido para gerenciar reservas de uma barbearia e servir de base aos experimentos de teste de software. A equipe selecionou RF01–RF05 do catálogo do enunciado e adotou as regras RN01–RN07, com expediente de segunda a sábado, grade de 15 minutos e limite de cancelamento antes do início. As páginas 1 e 2 do enunciado apresentam os requisitos e as sugestões de interface.
@@ -12,7 +14,7 @@ Os testes unitários usam um relógio controlado para validar os limites do expe
 
 ## Desafio 1 — BDD
 
-A seção BDD descreve os cenários, o ambiente de execução e os resultados das duas rodadas registradas. [Relatório técnico de BDD](relatorio/index.html)
+Os 25 cenários em Gherkin, com Dado, Quando e Então, cobrem RF01–RF05 e RN01–RN07 por HTTP, com relógio fixo e conferência do banco `agenda_test`. A suíte completa foi executada em ordem definida e em ordem aleatória com semente 42, com 25 cenários e 111 passos aprovados nas duas. [Evidências BDD](../evidence/bdd/README.md) · [Relatório em PDF](relatorio/AgendaFacil-Relatorio.pdf#page=7)
 
 ## Desafio 2 — Injeção de falhas
 

@@ -123,7 +123,7 @@ Em outro terminal, execute `npm run verify:smoke`. Caso altere `PORT` no servido
 - [Arquitetura, dados e regras de negócio](docs/arquitetura.md)
 - [Contrato OpenAPI 3.0.3](docs/openapi.json)
 - [Matriz de requisitos, testes e evidências](docs/matriz.md)
-- [Relatório do trabalho](docs/relatorio.md)
+- [Relatório do trabalho em PDF](docs/relatorio/AgendaFacil-Relatorio.pdf) e [resumo técnico](docs/relatorio.md)
 - [Evidências e cenários BDD](evidence/bdd/README.md)
 - [Evidências de injeção de falhas](evidence/fault/README.md)
 - [Protocolo e execução de desempenho com k6](docs/desempenho.md)
