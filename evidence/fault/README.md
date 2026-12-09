@@ -11,6 +11,16 @@ docker compose -p agendafacil-fault --profile test down --volumes
 
 O comando final remove os volumes do projeto descartável. A suíte abre a API em uma porta efêmera e prepara migrações e catálogo. Uma conexão reservada para leitura tem PID PostgreSQL diferente do executor da transação. O relógio fixo permite repetir o atendimento de barba das 10h às 10h45 de 08/12/2026. A saída `FAULT_EVIDENCE` contém as observações registradas durante a execução. [Respostas e leituras em JSON](resultados.json)
 
+## Pontos de injeção e comportamento esperado
+
+| Caso | Funcionalidade e ponto | Falha introduzida | Comportamento esperado |
+| --- | --- | --- | --- |
+| F01 | RF02 · Criação, depois do INSERT e antes do COMMIT | Erro SQL por divisão por zero na mesma transação | Responder `500` com mensagem genérica, desfazer o INSERT e manter o horário livre. A reserva só pode ser confirmada após o commit (RN07). |
+| F02 | RF02 e RF05 · Criação, na pré-checagem de conflito | Atraso de 1 s, acima do limite de 250 ms | Interromper a espera no limite, responder `503` para o cliente tentar de novo e não gravar a reserva, nem depois da resposta (RN07). |
+| F03 | RF04 · Cancelamento, depois do UPDATE e antes do COMMIT | Erro SQL por divisão por zero na mesma transação | Responder `500` com mensagem genérica, manter a reserva `CONFIRMED` com `cancelledAt` nulo e continuar recusando outro pedido no mesmo horário com `409` (RN04 e RN06). |
+
+Os três casos tiveram o comportamento esperado, como mostram os resultados a seguir.
+
 ## Resultados observados
 
 | Tarefa | Estado inicial e estímulo | Resposta e leitura independente |
