@@ -2,7 +2,7 @@
 
 ## Coleta e método
 
-Víctor conduziu a coleta em seu computador em 8 de dezembro de 2026. Os metadados e o comparativo gerado pelo consolidador preservam o campo de operadores informado na abertura da execução. A reprodução independente em outra máquina está na [issue #27](https://github.com/Victorgabrielcruz/AgendaFacil/issues/27).
+Víctor conduziu a coleta em seu computador em 8 de dezembro de 2026. Os metadados e o comparativo gerado pelo consolidador preservam o campo de operadores informado na abertura da execução. A reprodução independente em outra máquina está nas [evidências da M06](../../reproduction/README.md).
 
 O candidato medido foi `ce5bc4269fdf0365ee19efa75998e3e107d4346c`. O protocolo registra 36 rodadas com 60 segundos configurados de medição e 10 segundos de aquecimento separado. Usamos 10 VUs em A e 30 em B, com pausa de 0,5 s após cada chamada. As fixtures foram restauradas e conferidas entre fases. Os commits de publicação acrescentam as evidências e a documentação ao candidato medido. [SHA e ambiente](run.json) · [Protocolo](../../../docs/desempenho.md)
 
@@ -27,6 +27,24 @@ A rodada `cancel-B1` foi configurada com 30 VUs e 60 s. Em dois pontos consecuti
 
 A rodada registrou 3.570 operações bem-sucedidas, zero erros e 3.570 cancelamentos persistidos, assim como as outras duas repetições B. Seus resultados originais foram preservados. Os RPS de B1, B2 e B3 foram 65,88, 59,21 e 59,33. A mediana publicada de B foi 59,33 RPS. Para avaliar a sensibilidade, o ponto médio entre B2 e B3 seria 59,27 RPS, mantendo a conclusão do comparativo. [Rodada B2](cancel-B2/round.json) · [Rodada B3](cancel-B3/round.json)
 
-## Limitações e melhorias
+## Comportamento com o aumento da carga
+
+- **Erros:** a taxa ficou em 0% com 10 e com 30 usuários nas seis operações.
+- **Tempo médio:** variou pouco nas leituras, com aumento de 1,3% a 5,3%. Na criação e no cancelamento, caiu 12,5% e 4,9%. A coleta não permite apontar a causa dessa queda.
+- **p95:** subiu nas seis operações, de 9,0% no cancelamento a 41,9% no catálogo. Em valores absolutos, o maior aumento foi de 2,20 ms, na criação.
+- **Vazão:** triplicou junto com os usuários. Com a pausa de 0,5 s, o máximo teórico é de 20 RPS em A e 60 RPS em B, e as medianas ficaram entre 98% e 99% desse valor.
+
+A aplicação não apresentou limitação perceptível até 30 usuários. O aumento do p95 indica maior variação no tempo de resposta, ainda abaixo de 14 ms. Na criação, 58,91 RPS com média de 8,41 ms equivalem a cerca de 0,5 requisição em andamento por vez. Por isso, o experimento compara as duas cargas, mas não revela a capacidade máxima da API.
+
+## Melhorias propostas para a aplicação
+
+1. **Reduzir as idas ao banco na criação**, a operação mais lenta. Cada reserva executa oito comandos SQL: início da transação, duração do serviço, leitura e ajuste do limite de tempo, pré-checagem, restauração do limite, INSERT e commit. A leitura e o ajuste do limite podem ser unidos em uma consulta. [Serviço de criação](../../../src/modules/appointments/service.ts)
+2. **Guardar o catálogo em memória por um período curto.** Os serviços mudam pouco e são consultados no catálogo, na disponibilidade e em cada criação. O cache precisa ser renovado quando um serviço for alterado.
+3. **Tornar configurável o limite de conexões com o banco.** A API usa o padrão da biblioteca `pg`, de 10 conexões por instância. Esta carga não o pressionou, mas ele pode formar fila com mais requisições simultâneas. [Configuração do servidor](../../../src/server.ts)
+4. **Testar cargas maiores**, aumentando os usuários ou reduzindo a pausa até o p95 ou os erros crescerem. Isso mostraria o limite da API e permitiria medir o ganho das mudanças anteriores.
+
+Essas melhorias são propostas e ainda não foram implementadas nem medidas.
+
+## Limitações do experimento
 
 A matriz representa uma execução local, com dados sintéticos, Docker Compose e pausa fixa entre requisições. Ela sustenta a comparação entre A e B para esse cenário. Acompanhar o p95 de criação e as consultas da pré-checagem ajuda a localizar o tempo gasto na transação e na verificação de conflito. Uma verificação de duração monotônica antes da consolidação ajudaria a detectar divergências de relógio em coletas futuras.
