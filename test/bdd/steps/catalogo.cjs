@@ -1,6 +1,11 @@
 const assert = require("node:assert/strict");
-const { Then, When } = require("@cucumber/cucumber");
+const { Given, Then, When } = require("@cucumber/cucumber");
 const { recordObservation } = require("../helpers/reservas.cjs");
+
+Given("que existem serviços cadastrados", async function () {
+  const { rows } = await this.database.query("SELECT id FROM services");
+  assert.ok(rows.length > 0);
+});
 
 When("consulto o catálogo de serviços", async function () {
   this.catalog = await this.request("/services");

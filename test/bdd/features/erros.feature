@@ -4,6 +4,7 @@ Funcionalidade: Retornar erros de consulta e cancelamento com estado consistente
 
   @B08 @RF03 @RF05
   Esquema do Cenário: Consultar com <caso>
+    Dado que a agenda de "2026-12-08" está vazia
     Quando consulto o recurso "<caminho>"
     Então recebo HTTP <status> com o erro "<codigo>"
 
@@ -16,6 +17,7 @@ Funcionalidade: Retornar erros de consulta e cancelamento com estado consistente
 
   @B09 @RF04 @RN05
   Esquema do Cenário: Tentar cancelar com <caso>
+    Dado que a agenda de "2026-12-08" está vazia
     Quando solicito o cancelamento do identificador "<id>"
     Então recebo HTTP <status> com o erro "<codigo>"
     E o banco de teste não contém reservas

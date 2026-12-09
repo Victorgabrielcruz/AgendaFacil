@@ -3,6 +3,7 @@
 Funcionalidade: Validar o pedido antes de gravar uma reserva
 
   Esquema do Cenário: Rejeitar pedido com <caso>
+    Dado que a agenda de "2026-12-08" está vazia
     Quando envio uma reserva com "<campo>" igual a "<valor>"
     Então recebo HTTP <status> com o erro "<codigo>"
     E o banco de teste não contém reservas
